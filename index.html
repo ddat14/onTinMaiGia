@@ -57,6 +57,52 @@
     padding-bottom: 60px;
   }
 
+  /* Notice when JS is blocked (e.g., iOS Quick Look) */
+  .nojs-banner {
+    max-width: 1240px;
+    margin: 12px auto 0;
+    padding: 0 16px;
+  }
+  .nojs-inner {
+    background: var(--warning-soft);
+    border: 1.5px solid var(--warning);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .js-ready .nojs-banner { display: none; }
+  body:not(.js-ready) .toolbar,
+  body:not(.js-ready) .sidebar,
+  body:not(.js-ready) .stats-bar {
+    display: none;
+  }
+
+  /* Static fallback answer toggle */
+  .static-ans {
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .static-ans summary {
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+  }
+  .static-ans-body {
+    padding: 10px 14px;
+    border-top: 1px solid var(--success-border);
+    background: var(--success-soft);
+    color: var(--text);
+    font-size: 0.92rem;
+  }
+
   /* Header */
   header {
     background: var(--surface);
@@ -97,16 +143,16 @@
   .stats-bar {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: wrap;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
   }
   .stat-item {
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
+    gap: 4px;
+    padding: 4px 9px;
     border-radius: 8px;
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -118,19 +164,27 @@
   /* Layout */
   .container {
     max-width: 1240px;
-    margin: 18px auto;
+    margin: 16px auto;
     padding: 0 16px;
     display: grid;
     grid-template-columns: 1fr 300px;
     gap: 20px;
     align-items: start;
   }
+  body:not(.js-ready) .container {
+    grid-template-columns: 1fr;
+  }
   @media (max-width: 960px) {
     .container {
       grid-template-columns: 1fr;
     }
     .sidebar {
+      position: static;
       order: -1;
+    }
+    .nav-grid {
+      grid-template-columns: repeat(10, 1fr);
+      max-height: 150px;
     }
   }
 
@@ -144,7 +198,7 @@
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
   .toolbar-row {
     display: flex;
@@ -161,7 +215,7 @@
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -207,7 +261,7 @@
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     outline: none;
   }
   .search-input { flex: 1; min-width: 180px; }
@@ -218,7 +272,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px;
+    padding: 16px;
     margin-bottom: 14px;
     box-shadow: var(--shadow);
     scroll-margin-top: 84px;
@@ -238,7 +292,7 @@
   }
   .q-num {
     font-weight: 700;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--primary);
     background: var(--primary-soft);
     padding: 2px 10px;
@@ -270,9 +324,9 @@
   }
 
   .q-text {
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     white-space: pre-line;
   }
 
@@ -285,13 +339,13 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 10px 14px;
+    padding: 10px 12px;
     border-radius: 9px;
     border: 1.5px solid var(--border);
     background: var(--surface-2);
     cursor: pointer;
     transition: all 0.14s ease;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
   }
   .option-item:hover {
     border-color: var(--primary);
@@ -489,6 +543,12 @@
   </div>
 </header>
 
+<div class="nojs-banner">
+  <div class="nojs-inner">
+    <strong>📱 Chế độ xem nhanh trên iPhone:</strong> Trình xem trước của iOS đang tạm khóa JavaScript nên các nút đảo câu &amp; chấm điểm tự động chưa hoạt động, nhưng bạn vẫn có thể bấm <strong>“👁️ Bấm để xem đáp án đúng”</strong> ở từng câu ngay bên dưới. Để dùng đầy đủ tính năng đảo câu &amp; thi thử trên iPhone, hãy mở file này bằng app <strong>Documents (by Readdle)</strong> hoặc trình duyệt web.
+  </div>
+</div>
+
 <div class="container">
   <main>
     <div class="toolbar">
@@ -516,7 +576,7 @@
         </select>
 
         <button class="btn btn-warning" id="btnRetryWrong">🎯 Làm lại câu sai</button>
-        <button class="btn btn-success" id="btnSubmitExam" style="display:none;">✅ Nộp bài & Chấm điểm</button>
+        <button class="btn btn-success" id="btnSubmitExam" style="display:none;">✅ Nộp bài &amp; Chấm điểm</button>
         <button class="btn btn-danger" id="btnReset">🔄 Làm lại từ đầu</button>
       </div>
 
@@ -537,7 +597,894 @@
       </div>
     </div>
 
-    <div id="quizList"></div>
+    <div id="quizList">
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 1</span></div>
+  </div>
+  <div class="q-text">Trong mạng cục bộ, thiết bị nào thường được chia sẻ để nhiều máy tính cùng sử dụng cho việc in tài liệu?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Máy in</span></div><div class="option-item"><span class="option-letter">B</span><span>Micro</span></div><div class="option-item"><span class="option-letter">C</span><span>Webcam</span></div><div class="option-item"><span class="option-letter">D</span><span>Đĩa mềm</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Máy in</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 2</span></div>
+  </div>
+  <div class="q-text">Thành phần nào sau đây KHÔNG thuộc bộ xử lý trung tâm của máy tính (CPU)</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Khối số học và logic (ALU – Arithmetic Logic Unit).</span></div><div class="option-item"><span class="option-letter">B</span><span>Khối điều khiển (CU - Control Unit).</span></div><div class="option-item"><span class="option-letter">C</span><span>Bộ nhớ chính RAM.</span></div><div class="option-item"><span class="option-letter">D</span><span>Thanh ghi.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Bộ nhớ chính RAM. — CPU gồm 3 thành phần chính: Khối điều khiển (CU), Khối số học và logic (ALU) và Thanh ghi (Registers). RAM là bộ nhớ trong, nằm ngoài CPU.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 3</span></div>
+  </div>
+  <div class="q-text">Khi máy tính khởi động, các thành phần cần thiết của hệ điều hành được nạp vào đâu để thực thi?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>RAM</span></div><div class="option-item"><span class="option-letter">B</span><span>Ổ đĩa cứng</span></div><div class="option-item"><span class="option-letter">C</span><span>Bộ nhớ ngoài</span></div><div class="option-item"><span class="option-letter">D</span><span>ROM</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. RAM</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 4</span></div>
+  </div>
+  <div class="q-text">Các phần mềm: MS Word, MS Excel, MS Access, MS PowerPoint, Internet Explorer thuộc nhóm phần mềm nào?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Phần mềm hệ điều hành</span></div><div class="option-item"><span class="option-letter">B</span><span>Phần mềm hệ thống</span></div><div class="option-item"><span class="option-letter">C</span><span>Phần mềm cơ sở dữ liệu</span></div><div class="option-item"><span class="option-letter">D</span><span>Phần mềm ứng dụng</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Phần mềm ứng dụng</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 5</span></div>
+  </div>
+  <div class="q-text">Người ta dùng phần mềm nào để xem có bao nhiêu ứng dụng đang chạy trên máy sử dụng hệ điều hành Windows?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Windows Manager</span></div><div class="option-item"><span class="option-letter">B</span><span>Task Manager</span></div><div class="option-item"><span class="option-letter">C</span><span>Internet Manager</span></div><div class="option-item"><span class="option-letter">D</span><span>Download Manager</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Task Manager</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 6</span></div>
+  </div>
+  <div class="q-text">Điều gì xảy ra khi một máy tính được đặt trong chế độ Sleep?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Giữ trạng thái làm việc trong RAM và đưa máy tính về chế độ tiêu thụ ít điện năng.</span></div><div class="option-item"><span class="option-letter">B</span><span>Duy trì trạng thái hiện hành của tất cả chương trình và tập tin trong đĩa cứng và tắt hệ thống</span></div><div class="option-item"><span class="option-letter">C</span><span>Máy tính được đăng xuất nhưng các chương trình vẫn đang chạy</span></div><div class="option-item"><span class="option-letter">D</span><span>Duy trì trạng thái hiện hành của tất cả chương trình và tập tin trong bộ nhớ và trong đĩa cứng và tắt hệ thống</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Giữ trạng thái làm việc trong RAM và đưa máy tính về chế độ tiêu thụ ít điện năng. — Chế độ Sleep lưu trạng thái hiện tại vào RAM và duy trì nguồn điện cực thấp cho RAM để đánh thức nhanh; lưu vào ổ cứng rồi tắt hẳn là Hibernate.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 7</span></div>
+  </div>
+  <div class="q-text">Trong mạng máy tính, thuật ngữ WAN có nghĩa là gì:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Mạng cục bộ</span></div><div class="option-item"><span class="option-letter">B</span><span>Mạng diện rộng</span></div><div class="option-item"><span class="option-letter">C</span><span>Mạng toàn cầu</span></div><div class="option-item"><span class="option-letter">D</span><span>Mạng doanh nghiệp</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Mạng diện rộng</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 8</span></div>
+  </div>
+  <div class="q-text">Biện pháp nào sau đây giúp phát hiện và ngăn chặn virus máy tính?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Kết nối máy tính qua đường mạng</span></div><div class="option-item"><span class="option-letter">B</span><span>Thường xuyên truy cập Internet</span></div><div class="option-item"><span class="option-letter">C</span><span>Lấy thông tin từ các phương tiện lưu trữ ngoài.</span></div><div class="option-item"><span class="option-letter">D</span><span>Cài đặt và cập nhật phần mềm bảo vệ chống virus.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Cài đặt và cập nhật phần mềm bảo vệ chống virus.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 9</span></div>
+  </div>
+  <div class="q-text">Vì sao cần đổi mật khẩu ngay khi có dấu hiệu mật khẩu đã bị lộ?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Để dễ nhớ</span></div><div class="option-item"><span class="option-letter">B</span><span>Hạn chế kẻ khác tiếp tục truy cập bằng mật khẩu đã bị lộ.</span></div><div class="option-item"><span class="option-letter">C</span><span>Để hệ thống hoạt động nhanh</span></div><div class="option-item"><span class="option-letter">D</span><span>Để đánh lừa kẻ xấu</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Hạn chế kẻ khác tiếp tục truy cập bằng mật khẩu đã bị lộ.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 10</span></div>
+  </div>
+  <div class="q-text">Thuật ngữ bản quyền/quyền tác giả trong tiếng anh là gì:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>copyright</span></div><div class="option-item"><span class="option-letter">B</span><span>copyword</span></div><div class="option-item"><span class="option-letter">C</span><span>copyleft</span></div><div class="option-item"><span class="option-letter">D</span><span>firewall</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. copyright</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 11</span></div>
+  </div>
+  <div class="q-text">Trong Windows 11, để xem danh sách ứng dụng đã cài đặt trong Settings, lựa chọn nào sau đây là đúng?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Start → Settings → System → Display</span></div><div class="option-item"><span class="option-letter">B</span><span>Start → Settings → Apps → Installed apps</span></div><div class="option-item"><span class="option-letter">C</span><span>Start → Settings → Personalization → Start</span></div><div class="option-item"><span class="option-letter">D</span><span>Start → Settings → Windows Update</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Start → Settings → Apps → Installed apps</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 12</span></div>
+  </div>
+  <div class="q-text">Thuộc tính chỉ đọc của một tập tin có ý nghĩa là gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Xem được nội dung, nhưng không cho chỉnh sửa.</span></div><div class="option-item"><span class="option-letter">B</span><span>Không xem được nội dung file đó</span></div><div class="option-item"><span class="option-letter">C</span><span>Cho phép xem, sửa, xoá nội dung file đó</span></div><div class="option-item"><span class="option-letter">D</span><span>Không cho phép sao chép, di chuyển file đó</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Xem được nội dung, nhưng không cho chỉnh sửa.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 13</span></div>
+  </div>
+  <div class="q-text">Bạn hãy cho biết, phát biểu nào sau đây về “thùng rác” trong Windows là đúng?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Các tệp tin trong thùng rác có thể được khôi phục lại trong vòng 1 tháng trước khi bị thùng rác xóa hoàn toàn</span></div><div class="option-item"><span class="option-letter">B</span><span>Có thể khôi phục các tập tin nếu chúng vẫn còn trong Recycle Bin và chưa bị xóa vĩnh viễn.</span></div><div class="option-item"><span class="option-letter">C</span><span>Không thể khôi phục nhiều tập tin trong thùng rác cùng một lúc.</span></div><div class="option-item"><span class="option-letter">D</span><span>Các file âm thanh, hình ảnh không thể cho vào thùng rác.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Có thể khôi phục các tập tin nếu chúng vẫn còn trong Recycle Bin và chưa bị xóa vĩnh viễn.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 14</span></div>
+  </div>
+  <div class="q-text">Bạn hãy cho biết tổ hợp phím nào được sử dụng để chuyển nhanh giữa các cửa sổ ứng dụng đang mở:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Ctrl + Tab</span></div><div class="option-item"><span class="option-letter">B</span><span>Ctrl + Shift</span></div><div class="option-item"><span class="option-letter">C</span><span>Alt + Tab</span></div><div class="option-item"><span class="option-letter">D</span><span>Alt + Shift</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Alt + Tab — Alt + Tab chuyển nhanh giữa các cửa sổ ứng dụng đang mở (Ctrl + Tab dùng để chuyển tab trong trình duyệt/ứng dụng).</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 15</span></div>
+  </div>
+  <div class="q-text">Trong Windows Explorer, thanh nào hiển thị đường dẫn của thư mục đang mở?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Address</span></div><div class="option-item"><span class="option-letter">B</span><span>Search</span></div><div class="option-item"><span class="option-letter">C</span><span>Menu</span></div><div class="option-item"><span class="option-letter">D</span><span>Title</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Address</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 16</span></div>
+  </div>
+  <div class="q-text">Trong hệ thống tập tin thông thường của Windows, thao tác nào sau đây không phù hợp với cấu trúc thư mục và tập tin?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Thư mục cha và thư mục con có tên trùng nhau</span></div><div class="option-item"><span class="option-letter">B</span><span>Một đĩa cứng vật lý có thể phân chia thành nhiều phân vùng ổ đĩa</span></div><div class="option-item"><span class="option-letter">C</span><span>Trong một thư mục có cả thư mục con và tập tin</span></div><div class="option-item"><span class="option-letter">D</span><span>Tạo một tập tin có chứa thư mục con.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Tạo một tập tin có chứa thư mục con. — Trong hệ thống tệp Windows, thư mục (Folder) có thể chứa thư mục con và tệp tin, còn tệp tin (File) không thể chứa thư mục con.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 17</span></div>
+  </div>
+  <div class="q-text">Vừa giữ phím Ctrl, vừa kéo thả một Shortcut trên nền Desktop, để thực hiện?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Sao chép Shortcut</span></div><div class="option-item"><span class="option-letter">B</span><span>Kéo Shortcut đi</span></div><div class="option-item"><span class="option-letter">C</span><span>Di chuyển Shortcut</span></div><div class="option-item"><span class="option-letter">D</span><span>Xoá Shortcut</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Sao chép Shortcut — Giữ Ctrl + kéo thả sẽ sao chép (Copy); giữ Shift + kéo thả sẽ di chuyển (Move); giữ Alt + kéo thả sẽ tạo Shortcut.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 18</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019 trên Windows, tổ hợp phím nào mở trang Print có vùng xem trước khi in?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Ctrl + Alt + P</span></div><div class="option-item"><span class="option-letter">B</span><span>Ctrl + P</span></div><div class="option-item"><span class="option-letter">C</span><span>Ctrl + Alt + Format</span></div><div class="option-item"><span class="option-letter">D</span><span>Ctrl + Alt + 1</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Ctrl + P</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 19</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, tổ hợp phím Ctrl + S được thay cho lệnh nào sau đây:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Vào File/Save As</span></div><div class="option-item"><span class="option-letter">B</span><span>Vào File/Save</span></div><div class="option-item"><span class="option-letter">C</span><span>Vào File/Open</span></div><div class="option-item"><span class="option-letter">D</span><span>Vào File/Close</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Vào File/Save</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 20</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, công dụng của tổ hơp phím Ctrl + H khi đang soạn thảo văn bản là:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Tạo khoảng cách giữa các dòng</span></div><div class="option-item"><span class="option-letter">B</span><span>Mở chức năng tìm kiếm và thay thế văn bản.</span></div><div class="option-item"><span class="option-letter">C</span><span>Chuyển tới một trang mới</span></div><div class="option-item"><span class="option-letter">D</span><span>Mở chức năng tìm kiếm văn bản</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Mở chức năng tìm kiếm và thay thế văn bản. — Ctrl + H mở hộp thoại Find and Replace (Tìm kiếm và thay thế); Ctrl + F chỉ mở tìm kiếm.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 21</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, tài liệu được lưu mặc định với phần mở rộng nào?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>*.xlsx</span></div><div class="option-item"><span class="option-letter">B</span><span>*.docx</span></div><div class="option-item"><span class="option-letter">C</span><span>*.pptx</span></div><div class="option-item"><span class="option-letter">D</span><span>*.txt</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. *.docx</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 22</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, để ngay lập tức đưa con trỏ về đầu dòng đầu tiên của văn bản, người ta sử dụng tổ hợp phím:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Shift + Home</span></div><div class="option-item"><span class="option-letter">B</span><span>Alt + Home</span></div><div class="option-item"><span class="option-letter">C</span><span>Ctrl + Home</span></div><div class="option-item"><span class="option-letter">D</span><span>Ctrl + Alt + Home</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Ctrl + Home — Home đưa con trỏ về đầu dòng hiện tại; Ctrl + Home đưa con trỏ về đầu dòng đầu tiên của toàn bộ văn bản.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 23</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, để chèn một công thức toán học bằng Equation, thực hiện lệnh nào?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Vào Insert  Trong nhóm Equation Symbol</span></div><div class="option-item"><span class="option-letter">B</span><span>Vào Insert  Trong nhómEquation  Shapes</span></div><div class="option-item"><span class="option-letter">C</span><span>Vào Insert  Trong nhóm Picture  Equation</span></div><div class="option-item"><span class="option-letter">D</span><span>Vào Insert  Trong nhóm Symbols  Equation.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Vào Insert  Trong nhóm Symbols  Equation.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 24</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, để chia cột cho đoạn văn bản, sau khi chọn đoạn văn, người ta thực hiện:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Vào Layout  Trong nhóm Page Setup  Columns</span></div><div class="option-item"><span class="option-letter">B</span><span>Vào Home  Trong nhóm Format  Columns</span></div><div class="option-item"><span class="option-letter">C</span><span>Vào View  trong nhóm Setup  Columns</span></div><div class="option-item"><span class="option-letter">D</span><span>Vào Page Setup  Trong nhóm Page Layout  Columns</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Vào Layout  Trong nhóm Page Setup  Columns</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 25</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, để chèn một tiêu đề ở lề trên của mỗi trang trong văn bản đang mở, người ta thực hiện:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Vào Insert  nhóm Header &amp; Footer  Header.</span></div><div class="option-item"><span class="option-letter">B</span><span>Vào Insert  nhóm Header &amp; Footer  Footer.</span></div><div class="option-item"><span class="option-letter">C</span><span>Vào Insert  Trong  nhóm Header and Footer  Footer</span></div><div class="option-item"><span class="option-letter">D</span><span>Vào Insert  Trong nhóm Footer and Footer  Footer</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Vào Insert  nhóm Header &amp; Footer  Header.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 26</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, để chèn ảnh vào văn bản, người ta thực hiện:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Vào Insert  nhóm Illustrations  Pictures.</span></div><div class="option-item"><span class="option-letter">B</span><span>Vào Insert  Trong nhóm Illustrations  SmartArt</span></div><div class="option-item"><span class="option-letter">C</span><span>Vào Insert  Trong nhóm Illustrations  ClipArt</span></div><div class="option-item"><span class="option-letter">D</span><span>Vào Insert  Trong nhóm Illustrations Screenshot</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Vào Insert  nhóm Illustrations  Pictures.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 27</span></div>
+  </div>
+  <div class="q-text">Với các ô dùng căn chỉnh General mặc định và dữ liệu được Excel 2019 nhận đúng kiểu, phát biểu nào sau đây sai?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Dữ liệu kiểu số sẽ mặc nhiên căn thẳng lề trái</span></div><div class="option-item"><span class="option-letter">B</span><span>Dữ liệu kiểu kí tự sẽ mặc nhiên căn thẳng lề trái</span></div><div class="option-item"><span class="option-letter">C</span><span>Dữ liệu kiểu thời gian sẽ mặc nhiên căn thẳng lề phải</span></div><div class="option-item"><span class="option-letter">D</span><span>Dữ liệu kiểu ngày tháng sẽ mặc nhiên căn thẳng lề phải</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Dữ liệu kiểu số sẽ mặc nhiên căn thẳng lề trái — Mặc định (General) trong Excel: dữ liệu kiểu Số, Ngày tháng, Thời gian căn lề PHẢI; dữ liệu kiểu Ký tự (văn bản) căn lề TRÁI. Do đó A sai.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 28</span></div>
+  </div>
+  <div class="q-text">Trong Excel 2019, một ô chứa số dương được định dạng Number hiển thị #####. Nguyên nhân phù hợp nhất là gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Chương trình bảng tính bị nhiễm virus.</span></div><div class="option-item"><span class="option-letter">B</span><span>Công thức nhập sai và Microsoft Excel thông báo lỗi</span></div><div class="option-item"><span class="option-letter">C</span><span>Hàng chứa ô đó có độ cao quá thấp nên không hiển thị hết chữ số</span></div><div class="option-item"><span class="option-letter">D</span><span>Cột chứa ô đó có độ rộng quá hẹp nên không hiển thị hết chữ số</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Cột chứa ô đó có độ rộng quá hẹp nên không hiển thị hết chữ số — Lỗi ##### xuất hiện khi độ rộng cột quá hẹp không đủ hiển thị hết giá trị số hoặc ngày giờ.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 29</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel, hàm nào sau đây dùng để lấy một số ký tự từ bên trái của chuỗi văn bản?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>RIGHT()</span></div><div class="option-item"><span class="option-letter">B</span><span>MID()</span></div><div class="option-item"><span class="option-letter">C</span><span>LEFT()</span></div><div class="option-item"><span class="option-letter">D</span><span>LEN()</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. LEFT()</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 30</span></div>
+  </div>
+  <div class="q-text">Cho ô A1 chứa chuỗi văn bản &quot;TIN HOC VAN PHONG&quot;. Công thức =LEN(A1) trả về kết quả nào?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>13</span></div><div class="option-item"><span class="option-letter">B</span><span>14</span></div><div class="option-item"><span class="option-letter">C</span><span>15</span></div><div class="option-item"><span class="option-letter">D</span><span>16</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. 14 — Theo ngân hàng đề gốc chọn B (14 ký tự chữ cái). Lưu ý: trên Excel thực tế hàm LEN tính cả 3 dấu cách nên trả về 17.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 31</span></div>
+  </div>
+  <div class="q-text">Cho ô A1 chứa chuỗi &quot;EXCEL2026&quot;. Công thức =MID(A1,6,4) trả về kết quả nào?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>EXCEL</span></div><div class="option-item"><span class="option-letter">B</span><span>2026</span></div><div class="option-item"><span class="option-letter">C</span><span>CEL2</span></div><div class="option-item"><span class="option-letter">D</span><span>026</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. 2026 — Chuỗi &#x27;EXCEL2026&#x27;: ký tự thứ 6 là &#x27;2&#x27;, lấy 4 ký tự từ vị trí thứ 6 cho kết quả &#x27;2026&#x27;.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 32</span></div>
+  </div>
+  <div class="q-text">Trong Excel 2019, ô B2 chứa giá trị ngày được Excel nhận đúng là ngày 14 tháng 7 năm 2016. Công thức =DAY(B2)-MONTH(B2) trả về bao nhiêu?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>6</span></div><div class="option-item"><span class="option-letter">B</span><span>7</span></div><div class="option-item"><span class="option-letter">C</span><span>8</span></div><div class="option-item"><span class="option-letter">D</span><span>9</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. 7 — DAY(14/07/2016) = 14; MONTH(14/07/2016) = 7 → 14 - 7 = 7.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 33</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft PowerPoint 2019, muốn trình chiếu từ trang đầu tiên, thực hiện:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Vào Home  Start Slide Show</span></div><div class="option-item"><span class="option-letter">B</span><span>Vào Home  Trong nhóm Slide  Show From Beginning</span></div><div class="option-item"><span class="option-letter">C</span><span>Vào Slide Show  Trong nhóm Start Slide Show  From Beginning.</span></div><div class="option-item"><span class="option-letter">D</span><span>Vào Slide Show Trong nhóm Start Slide  From Beginning</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Vào Slide Show  Trong nhóm Start Slide Show  From Beginning.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 34</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft PowerPoint 2019, để tạo hiệu ứng hoạt hình cho một đối tượng trên trang chiếu, ta thực hiện theo trình tự nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Animations Chọn hiệu ứng phù hợp trong nhóm Animation.</span></div><div class="option-item"><span class="option-letter">B</span><span>Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Slide Show  Chọn hiệu ứng phù hợp.</span></div><div class="option-item"><span class="option-letter">C</span><span>Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Transitions  Chọn hiệu ứng phù hợp.</span></div><div class="option-item"><span class="option-letter">D</span><span>Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Insert  Chọn Animation  Chọn hiệu ứng phù hợp.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Animations Chọn hiệu ứng phù hợp trong nhóm Animation.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 35</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft PowerPoint 2019, để tạo thêm 1 trang thuyết trình (slide) mới, người ta sử dụng tổ hợp phím:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Ctrl + O</span></div><div class="option-item"><span class="option-letter">B</span><span>Ctrl + P</span></div><div class="option-item"><span class="option-letter">C</span><span>Ctrl + N</span></div><div class="option-item"><span class="option-letter">D</span><span>Ctrl + M</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Ctrl + M — Trong PowerPoint: Ctrl + M tạo slide mới; Ctrl + N tạo bài thuyết trình (file) mới.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 36</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft PowerPoint 2019, thẻ Transitions dùng để làm gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Định dạng giao diện của Slide</span></div><div class="option-item"><span class="option-letter">B</span><span>Thiết lập hiệu ứng chuyển tiếp giữa các slide.</span></div><div class="option-item"><span class="option-letter">C</span><span>Định dạng hiệu ứng cho các đối tượng trên Slide</span></div><div class="option-item"><span class="option-letter">D</span><span>Định dạng nội dung Slide</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Thiết lập hiệu ứng chuyển tiếp giữa các slide.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 37</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft PowerPoint 2019, để chèn một tệp âm thanh có sẵn trên máy tính vào trang chiếu, ta thực hiện theo trình tự nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Chọn thẻ Insert → Nhóm Media → Audio → Audio on My PC.</span></div><div class="option-item"><span class="option-letter">B</span><span>Chọn thẻ Insert → Nhóm Illustrations → Audio → Audio on My PC .</span></div><div class="option-item"><span class="option-letter">C</span><span>Chọn thẻ Insert → Nhóm Symbols → Audio → Audio on My PC.</span></div><div class="option-item"><span class="option-letter">D</span><span>Chọn thẻ Insert → Nhóm Illustrations → Audio on My PC</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Chọn thẻ Insert → Nhóm Media → Audio → Audio on My PC.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 38</span></div>
+  </div>
+  <div class="q-text">Trong mạng Internet, các thành phần của một tên miền (Domain Name) được phân cách với nhau bằng ký tự nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Dấu chấm (.)</span></div><div class="option-item"><span class="option-letter">B</span><span>Dấu phẩy (,)</span></div><div class="option-item"><span class="option-letter">C</span><span>Dấu thăng (#)</span></div><div class="option-item"><span class="option-letter">D</span><span>Dấu a còng (@)</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Dấu chấm (.)</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 39</span></div>
+  </div>
+  <div class="q-text">Tên miền có đuôi .edu.vn thường gắn với lĩnh vực nào ở Việt Nam?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Lĩnh vực chính phủ ở Việt Nam</span></div><div class="option-item"><span class="option-letter">B</span><span>Lĩnh vực giáo dục ở Việt Nam</span></div><div class="option-item"><span class="option-letter">C</span><span>Lĩnh vực cung cấp thông tin ở Việt Nam</span></div><div class="option-item"><span class="option-letter">D</span><span>Thuộc về các tổ chức khác</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Lĩnh vực giáo dục ở Việt Nam</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 40</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, ô A2 chứa điểm trung bình của sinh viên là 7,5. Cho công thức:
+=IF(A2&gt;=8,&quot;Giỏi&quot;,IF(A2&gt;=6.5,&quot;Khá&quot;,&quot;Trung bình&quot;))
+Kết quả trả về của công thức trên là gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Giỏi</span></div><div class="option-item"><span class="option-letter">B</span><span>Khá</span></div><div class="option-item"><span class="option-letter">C</span><span>Trung bình</span></div><div class="option-item"><span class="option-letter">D</span><span>FALSE</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Khá — A2 = 7,5 &lt; 8 (sai điều kiện 1) → xét nhánh sau: 7,5 &gt;= 6,5 (đúng) → trả về &#x27;Khá&#x27;.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 41</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, ô A2 chứa điểm lý thuyết là 7, ô B2 chứa điểm thực hành là 4. Cho công thức:
+=IF(AND(A2&gt;=5,B2&gt;=5),&quot;Đạt&quot;,&quot;Không đạt&quot;)
+Kết quả trả về của công thức trên là gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Đạt</span></div><div class="option-item"><span class="option-letter">B</span><span>TRUE</span></div><div class="option-item"><span class="option-letter">C</span><span>FALSE</span></div><div class="option-item"><span class="option-letter">D</span><span>Không đạt</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Không đạt — Hàm AND yêu cầu cả hai điều kiện đúng: A2=7 &gt;= 5 (Đúng) và B2=4 &gt;= 5 (Sai) → AND trả về FALSE → nhận giá trị &#x27;Không đạt&#x27;.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 42</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, ô A2 chứa điểm Toán là 4, ô B2 chứa điểm Tin học là 8. Cho công thức:
+=IF(OR(A2&gt;=8,B2&gt;=8),&quot;Được khen thưởng&quot;,&quot;Không được khen thưởng&quot;)
+Kết quả trả về của công thức trên là gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Không được khen thưởng</span></div><div class="option-item"><span class="option-letter">B</span><span>FALSE</span></div><div class="option-item"><span class="option-letter">C</span><span>Được khen thưởng</span></div><div class="option-item"><span class="option-letter">D</span><span>TRUE</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Được khen thưởng — Hàm OR chỉ cần ít nhất 1 điều kiện đúng: B2=8 &gt;= 8 (Đúng) → OR trả về TRUE → nhận giá trị &#x27;Được khen thưởng&#x27;.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 43</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, ô A2 chứa giá trị ngày giờ 15/10/2026 14:35:20 (được Excel nhận diện đúng định dạng ngày giờ). Kết quả của công thức =HOUR(A2)+DAY(A2)+MONTH(A2) là bao nhiêu?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>39</span></div><div class="option-item"><span class="option-letter">B</span><span>35</span></div><div class="option-item"><span class="option-letter">C</span><span>29</span></div><div class="option-item"><span class="option-letter">D</span><span>49</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. 39 — HOUR(A2) = 14, DAY(A2) = 15, MONTH(A2) = 10 → 14 + 15 + 10 = 39.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 44</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, phát biểu nào sau đây mô tả đúng chức năng của các hàm DAY, MONTH, YEAR và WEEKDAY?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Hàm DAY trả về tháng, MONTH trả về ngày, YEAR trả về năm và WEEKDAY trả về số tuần trong năm.</span></div><div class="option-item"><span class="option-letter">B</span><span>Hàm DAY trả về ngày, MONTH trả về tháng, YEAR trả về năm và WEEKDAY trả về số thứ tự của ngày trong tuần.</span></div><div class="option-item"><span class="option-letter">C</span><span>Hàm DAY trả về ngày, MONTH trả về phút, YEAR trả về năm và WEEKDAY trả về số ngày trong tháng.</span></div><div class="option-item"><span class="option-letter">D</span><span>Hàm DAY trả về ngày, MONTH trả về tháng, YEAR trả về giờ và WEEKDAY trả về số tuần trong tháng.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Hàm DAY trả về ngày, MONTH trả về tháng, YEAR trả về năm và WEEKDAY trả về số thứ tự của ngày trong tuần.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 45</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, phát biểu nào sau đây mô tả đúng sự khác nhau giữa hàm VLOOKUP và HLOOKUP?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Hàm VLOOKUP tìm kiếm dữ liệu theo hàng ngang, còn HLOOKUP tìm kiếm dữ liệu theo cột dọc.</span></div><div class="option-item"><span class="option-letter">B</span><span>Hàm VLOOKUP tìm kiếm dữ liệu theo cột dọc, còn HLOOKUP tìm kiếm dữ liệu theo hàng ngang.</span></div><div class="option-item"><span class="option-letter">C</span><span>Cả hai hàm VLOOKUP và HLOOKUP đều chỉ dùng để tính tổng các giá trị trong bảng dữ liệu.</span></div><div class="option-item"><span class="option-letter">D</span><span>Cả hai hàm VLOOKUP và HLOOKUP đều chỉ dùng để đếm số ô chứa dữ liệu trong bảng.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Hàm VLOOKUP tìm kiếm dữ liệu theo cột dọc, còn HLOOKUP tìm kiếm dữ liệu theo hàng ngang. — VLOOKUP (Vertical Lookup) dò tìm theo cột dọc; HLOOKUP (Horizontal Lookup) dò tìm theo hàng ngang.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 46</span></div>
+  </div>
+  <div class="q-text">Trong hệ điều hành Windows 10, khi mở Control Panel ở chế độ hiển thị biểu tượng (Large icons hoặc Small icons), mục nào sau đây được sử dụng để thiết lập chế độ tiết kiệm năng lượng cho máy tính?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Display</span></div><div class="option-item"><span class="option-letter">B</span><span>System</span></div><div class="option-item"><span class="option-letter">C</span><span>Devices and Printers</span></div><div class="option-item"><span class="option-letter">D</span><span>Power Options</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Power Options</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 47</span></div>
+  </div>
+  <div class="q-text">Đơn vị nào sau đây dùng để đo tốc độ truyền dữ liệu qua mạng?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>MHz</span></div><div class="option-item"><span class="option-letter">B</span><span>RAM</span></div><div class="option-item"><span class="option-letter">C</span><span>kbit/s (kilobit trên giây, thường viết kbps).</span></div><div class="option-item"><span class="option-letter">D</span><span>GB</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. kbit/s (kilobit trên giây, thường viết kbps).</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 48</span></div>
+  </div>
+  <div class="q-text">Trong lĩnh vực công nghệ thông tin và truyền thông, SMS là chữ viết tắt của cụm từ tiếng Anh nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Short Message Service.</span></div><div class="option-item"><span class="option-letter">B</span><span>Short Messenger Share.</span></div><div class="option-item"><span class="option-letter">C</span><span>Short Messenger Shop.</span></div><div class="option-item"><span class="option-letter">D</span><span>Short Messenger Site.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Short Message Service.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 49</span></div>
+  </div>
+  <div class="q-text">Trong các mật khẩu sau đây, mật khẩu nào có mức độ bảo mật thấp nhất do sử dụng dãy số liên tiếp dễ đoán?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>a921680b</span></div><div class="option-item"><span class="option-letter">B</span><span>123c2518</span></div><div class="option-item"><span class="option-letter">C</span><span>abc123DE</span></div><div class="option-item"><span class="option-letter">D</span><span>12345678</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. 12345678</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 50</span></div>
+  </div>
+  <div class="q-text">Căn cứ nào sau đây xác định quyền sử dụng hợp pháp một phần mềm?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Phần mềm có số serial bất kỳ.</span></div><div class="option-item"><span class="option-letter">B</span><span>Phần mềm có mã nhận diện sản phẩm.</span></div><div class="option-item"><span class="option-letter">C</span><span>Giấy phép hoặc điều khoản sử dụng hợp lệ cho phép người dùng sử dụng phần mềm.</span></div><div class="option-item"><span class="option-letter">D</span><span>Phần mềm đã được sao chép vào máy tính.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Giấy phép hoặc điều khoản sử dụng hợp lệ cho phép người dùng sử dụng phần mềm.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 51</span></div>
+  </div>
+  <div class="q-text">Sau khi đã thử khởi động lại và cập nhật mà ứng dụng vẫn liên tục bị lỗi, cách nào dưới đây phù hợp nhất nếu cần cài đặt lại?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Di chuyển ứng dụng sang vị trí khác sau đó cài đặt lại</span></div><div class="option-item"><span class="option-letter">B</span><span>Gỡ bỏ cài đặt (uninstall) sau đó cài đặt lại phần mềm</span></div><div class="option-item"><span class="option-letter">C</span><span>Xóa (delete) ứng dụng sau đó cài đặt lại</span></div><div class="option-item"><span class="option-letter">D</span><span>Sao chép ứng dụng sang vị trí khác sau đó cài đặt lại</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Gỡ bỏ cài đặt (uninstall) sau đó cài đặt lại phần mềm</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 52</span></div>
+  </div>
+  <div class="q-text">Trong hệ đếm, số 93 ở hệ thập phân (hệ cơ số 10) được biểu diễn dưới dạng số nhị phân (hệ cơ số 2) nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>1011101</span></div><div class="option-item"><span class="option-letter">B</span><span>1011011</span></div><div class="option-item"><span class="option-letter">C</span><span>1101101</span></div><div class="option-item"><span class="option-letter">D</span><span>1011110</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. 1011101 — 93 = 64 + 16 + 8 + 4 + 1 = 2⁶ + 2⁴ + 2³ + 2² + 2⁰ → biểu diễn nhị phân 7 bit là 1011101.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 53</span></div>
+  </div>
+  <div class="q-text">Để dễ nhận biết và tra cứu tài liệu, tên tập tin nên thể hiện thông tin nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Nội dung chính của file</span></div><div class="option-item"><span class="option-letter">B</span><span>Đánh theo số thứ tự của file</span></div><div class="option-item"><span class="option-letter">C</span><span>Ngày tháng hoàn thành file đó</span></div><div class="option-item"><span class="option-letter">D</span><span>Tên tác giả của file</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Nội dung chính của file</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 54</span></div>
+  </div>
+  <div class="q-text">Trong hệ điều hành Windows 10, để tạo một thư mục mới trong File Explorer bằng menu chuột phải, người dùng thực hiện thao tác nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Nhấn chuột phải vào vùng trống → New → Shortcut.</span></div><div class="option-item"><span class="option-letter">B</span><span>Nhấn chuột phải vào vùng trống → New → Text Document.</span></div><div class="option-item"><span class="option-letter">C</span><span>Nhấn chuột phải vào vùng trống → New → Folder.</span></div><div class="option-item"><span class="option-letter">D</span><span>Nhấn chuột phải vào vùng trống → New → Create Folder.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Nhấn chuột phải vào vùng trống → New → Folder.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 55</span></div>
+  </div>
+  <div class="q-text">Trong hệ điều hành Windows 10, để tìm kiếm một tệp tin trên máy tính bằng chức năng tìm kiếm của Windows, người dùng thực hiện thao tác nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Nhấn tổ hợp phím Windows + R và nhập tên tệp tin.</span></div><div class="option-item"><span class="option-letter">B</span><span>Nhấn vào biểu tượng Search (hình kính lúp) trên thanh tác vụ (Taskbar) và nhập tên tệp tin cần tìm.</span></div><div class="option-item"><span class="option-letter">C</span><span>Mở Control Panel và nhập tên tệp tin cần tìm.</span></div><div class="option-item"><span class="option-letter">D</span><span>Mở Settings và chọn mục Windows Update.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Nhấn vào biểu tượng Search (hình kính lúp) trên thanh tác vụ (Taskbar) và nhập tên tệp tin cần tìm.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 56</span></div>
+  </div>
+  <div class="q-text">Để chọn các thư mục và tập tin không liền kề nhau, giữ phím nào khi nhấp chuột trái vào từng mục?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Alt</span></div><div class="option-item"><span class="option-letter">B</span><span>Ctrl + Alt</span></div><div class="option-item"><span class="option-letter">C</span><span>Ctrl</span></div><div class="option-item"><span class="option-letter">D</span><span>Shift</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Ctrl — Giữ Ctrl để chọn các mục không liền kề; giữ Shift để chọn một dải các mục liền kề nhau.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 57</span></div>
+  </div>
+  <div class="q-text">Trong hệ điều hành Windows 10, quyền nào sau đây cho phép người dùng xem danh sách các tệp tin và thư mục con bên trong một thư mục nhưng không cho phép chỉnh sửa hoặc xóa nội dung?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Full Control</span></div><div class="option-item"><span class="option-letter">B</span><span>Modify</span></div><div class="option-item"><span class="option-letter">C</span><span>Read &amp; Execute</span></div><div class="option-item"><span class="option-letter">D</span><span>Write</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Read &amp; Execute</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 58</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, hàm nào sau đây được sử dụng để đếm số ô chứa giá trị số trong một vùng dữ liệu?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>COUNTA()</span></div><div class="option-item"><span class="option-letter">B</span><span>COUNTIF()</span></div><div class="option-item"><span class="option-letter">C</span><span>COUNT()</span></div><div class="option-item"><span class="option-letter">D</span><span>SUM()</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. COUNT() — COUNT() đếm ô chứa giá trị số; COUNTA() đếm ô không trống (cả chữ và số); COUNTIF() đếm theo điều kiện.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 59</span></div>
+  </div>
+  <div class="q-text">Trong Word 2019, thiết lập Spacing trong hộp thoại Paragraph dùng để làm gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Bôi đen đoạn văn bản cần định dạng</span></div><div class="option-item"><span class="option-letter">B</span><span>Mở hộp thoại định dạng Font chữ</span></div><div class="option-item"><span class="option-letter">C</span><span>Điều chỉnh khoảng cách giữa các đoạn, các dòng trên văn bản</span></div><div class="option-item"><span class="option-letter">D</span><span>Gạch chân dưới chân các ký tự</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Điều chỉnh khoảng cách giữa các đoạn, các dòng trên văn bản</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 60</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, để đưa con trỏ soạn thảo về cuối dòng hiện tại, người ta nhấn phím:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Enter</span></div><div class="option-item"><span class="option-letter">B</span><span>End</span></div><div class="option-item"><span class="option-letter">C</span><span>Home</span></div><div class="option-item"><span class="option-letter">D</span><span>Ctrl+End</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. End — End đưa con trỏ về cuối dòng hiện tại; Ctrl + End đưa con trỏ về cuối toàn bộ văn bản.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 61</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, để lưu văn bản với tên khác, người ta sử dụng tổ hợp phím:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Ctrl + F3</span></div><div class="option-item"><span class="option-letter">B</span><span>Ctrl + S</span></div><div class="option-item"><span class="option-letter">C</span><span>Ctrl + M</span></div><div class="option-item"><span class="option-letter">D</span><span>F12</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. F12 — Phím F12 mở nhanh hộp thoại Save As (Lưu văn bản với tên khác/vị trí khác).</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 62</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, khi lựa chọn gõ tiếng Việt với bảng mã Unicode, những phông chữ nào sau đây có thể hiển thị tiếng Việt:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>.Vn Times,. Vn Arial,. Vn Courier</span></div><div class="option-item"><span class="option-letter">B</span><span>.Vn Times, Times New Roman, Arial</span></div><div class="option-item"><span class="option-letter">C</span><span>.VNI times, Arial,. Vn Avant</span></div><div class="option-item"><span class="option-letter">D</span><span>Tahoma, Verdana, Times New Roman</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Tahoma, Verdana, Times New Roman — Bộ phông chữ Unicode chuẩn gồm Times New Roman, Arial, Tahoma, Verdana... (các phông bắt đầu bằng .Vn thuộc bảng mã TCVN3, VNI- thuộc bảng mã VNI).</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 63</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, để gạch chân một đoạn văn bản đang chọn với nét đôi, người ta sử dụng tổ hợp phím:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Ctrl + Shift + D</span></div><div class="option-item"><span class="option-letter">B</span><span>Ctrl + Shift + U</span></div><div class="option-item"><span class="option-letter">C</span><span>Ctrl + U</span></div><div class="option-item"><span class="option-letter">D</span><span>Ctrl + Shift + A</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Ctrl + Shift + D — Ctrl + U gạch chân nét đơn; Ctrl + Shift + D gạch chân nét đôi (Double underline); Ctrl + Shift + W gạch chân từng từ.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 64</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, muốn định dạng trang văn bản:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Layout → nhóm Page Setup → mở hộp thoại Page Setup.</span></div><div class="option-item"><span class="option-letter">B</span><span>Vào File → nhóm Page Setup → mở hộp thoại Page Setup</span></div><div class="option-item"><span class="option-letter">C</span><span>Vào Home → nhóm Page Setup → mở hộp thoại Page Setup</span></div><div class="option-item"><span class="option-letter">D</span><span>Vào View → nhóm Page Setup → mở hộp thoại Page Setup</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Layout → nhóm Page Setup → mở hộp thoại Page Setup.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 65</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, nút Format Painter (có hình chổi quét) trên thanh công cụ Home có chức năng nào:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Đánh dấu văn bản</span></div><div class="option-item"><span class="option-letter">B</span><span>Sao chép định dạng</span></div><div class="option-item"><span class="option-letter">C</span><span>Thay đổi nền văn bản</span></div><div class="option-item"><span class="option-letter">D</span><span>In đậm kí tự</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Sao chép định dạng</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 66</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Word 2019, hộp thoại nào sau đây cho phép thiết lập đường viền cho đoạn văn bản, đường viền trang và màu nền thông qua các thẻ Borders, Page Border và Shading?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Borders and Shading</span></div><div class="option-item"><span class="option-letter">B</span><span>Bullets and Numbering</span></div><div class="option-item"><span class="option-letter">C</span><span>Page Borders</span></div><div class="option-item"><span class="option-letter">D</span><span>Tabs</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Borders and Shading</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 67</span></div>
+  </div>
+  <div class="q-text">Thuật ngữ nào sau đây không phải tên một thành phần cơ bản của bảng tính Excel 2019?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>WorkBook</span></div><div class="option-item"><span class="option-letter">B</span><span>WorkSheet</span></div><div class="option-item"><span class="option-letter">C</span><span>Workdocument</span></div><div class="option-item"><span class="option-letter">D</span><span>Cell.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Workdocument</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 68</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, địa chỉ B$3 là địa chỉ gì:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Tương đối</span></div><div class="option-item"><span class="option-letter">B</span><span>Tuyệt đối</span></div><div class="option-item"><span class="option-letter">C</span><span>Hỗn hợp</span></div><div class="option-item"><span class="option-letter">D</span><span>Biểu diễn sai</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>C. Hỗn hợp — B$3 cố định hàng 3 ($3) và để cột B tự do → địa chỉ hỗn hợp (Mixed reference).</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 69</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, khi nhập công thức vào ô tính và nhấn Enter, nếu xuất hiện thông báo lỗi #N/A thì điều đó có ý nghĩa gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Công thức chứa tên hàm không hợp lệ.</span></div><div class="option-item"><span class="option-letter">B</span><span>Giá trị cần tìm không có hoặc không sẵn có, thường gặp khi hàm dò tìm không tìm thấy kết quả phù hợp.</span></div><div class="option-item"><span class="option-letter">C</span><span>Công thức sử dụng kiểu dữ liệu không phù hợp.</span></div><div class="option-item"><span class="option-letter">D</span><span>Công thức thực hiện phép chia cho số 0.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Giá trị cần tìm không có hoặc không sẵn có, thường gặp khi hàm dò tìm không tìm thấy kết quả phù hợp.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 70</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, để tính bình quân cho cột Tổng Lương từ E6 đến E12, người ta sử dụng công thức nào:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>=SUM(E6:E12)</span></div><div class="option-item"><span class="option-letter">B</span><span>=AVG(E6:E12)</span></div><div class="option-item"><span class="option-letter">C</span><span>=AVERAGE(E6+E12)</span></div><div class="option-item"><span class="option-letter">D</span><span>=AVERAGE(E6:E12)</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. =AVERAGE(E6:E12) — Hàm tính trung bình cộng trong Excel là =AVERAGE(vùng_dữ_liệu), tức =AVERAGE(E6:E12).</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 71</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft Excel 2019, với thiết lập sử dụng dấu phẩy (,) để phân cách các đối số của hàm, công thức nào sau đây trả về kết quả bằng 0?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>=IF(AND(1&gt;2,3&gt;4),1,2)</span></div><div class="option-item"><span class="option-letter">B</span><span>=IF(AND(1&gt;2,3&gt;4),1,3)</span></div><div class="option-item"><span class="option-letter">C</span><span>=IF(OR(1&gt;2,2&gt;1),1,0)</span></div><div class="option-item"><span class="option-letter">D</span><span>=IF(OR(1&gt;2,2&lt;1),1,0)</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. =IF(OR(1&gt;2,2&lt;1),1,0) — Ở đáp án D: OR(1&gt;2, 2&lt;1) có cả 2 vế đều Sai → OR trả về FALSE → hàm IF lấy đối số thứ 3 là 0.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 72</span></div>
+  </div>
+  <div class="q-text">Trong Excel 2019, ô A1 chứa số 9.325 (dấu chấm là dấu thập phân). Công thức =ROUND(A1,2) trả về bao nhiêu?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>9.33</span></div><div class="option-item"><span class="option-letter">B</span><span>9.00</span></div><div class="option-item"><span class="option-letter">C</span><span>9.30</span></div><div class="option-item"><span class="option-letter">D</span><span>9.31</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. 9.33 — ROUND(9.325, 2) làm tròn đến 2 chữ số thập phân: chữ số thứ 3 là 5 nên làm tròn lên thành 9.33.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 73</span></div>
+  </div>
+  <div class="q-text">Trong PowerPoint 2019, chức năng chính của Slide Master là gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Quản lý thiết kế chung như phông chữ, màu sắc, nền và các bố cục liên quan cho các slide.</span></div><div class="option-item"><span class="option-letter">B</span><span>Thiết lập các thông số cho các trang in</span></div><div class="option-item"><span class="option-letter">C</span><span>Sắp xếp vị trí của các header, footer</span></div><div class="option-item"><span class="option-letter">D</span><span>Tạo hiệu ứng chuyển đổi giữa các trang</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Quản lý thiết kế chung như phông chữ, màu sắc, nền và các bố cục liên quan cho các slide.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 74</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft PowerPoint 2019, Ribbon Animations dùng để</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Tạo hiệu ứng động cho đối tượng trong Slide</span></div><div class="option-item"><span class="option-letter">B</span><span>Tạo hiệu ứng chuyển trang cho các Slide trong bài trình diễn</span></div><div class="option-item"><span class="option-letter">C</span><span>Đưa hình ảnh hoặc âm thanh vào bài trình diễn</span></div><div class="option-item"><span class="option-letter">D</span><span>Định dạng cách bố trí các khối văn bản, hình ảnh, đồ thị … cho một Slide</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Tạo hiệu ứng động cho đối tượng trong Slide</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 75</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft PowerPoint 2019, chức năng nào cho phép thay đổi bố cục của trang thuyết trình (slide) đã chọn:</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Vào Home → Trong nhóm Slides → Layout.</span></div><div class="option-item"><span class="option-letter">B</span><span>Vào Home → Trong nhóm Slides → New Slide</span></div><div class="option-item"><span class="option-letter">C</span><span>Vào Home → Trong nhóm Slides → Reset</span></div><div class="option-item"><span class="option-letter">D</span><span>Vào Home → Trong nhóm Slides → Reset Layout</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Vào Home → Trong nhóm Slides → Layout.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 76</span></div>
+  </div>
+  <div class="q-text">Trong Microsoft PowerPoint 2019, để chèn số thứ tự trang chiếu (Slide Number), ngày giờ (Date and Time) và nội dung chân trang (Footer) vào các trang chiếu, người dùng thực hiện thao tác nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Chọn thẻ Insert → Nhóm Text → Header &amp; Footer → Chọn thẻ Slide.</span></div><div class="option-item"><span class="option-letter">B</span><span>Chọn thẻ Home → Nhóm Text → Header &amp; Footer → Chọn thẻ Slide.</span></div><div class="option-item"><span class="option-letter">C</span><span>Chọn thẻ View → Nhóm Text → Header &amp; Footer → Chọn thẻ Slide.</span></div><div class="option-item"><span class="option-letter">D</span><span>Chọn thẻ Design → Nhóm Text → Header &amp; Footer → Chọn thẻ Slide.</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Chọn thẻ Insert → Nhóm Text → Header &amp; Footer → Chọn thẻ Slide.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 77</span></div>
+  </div>
+  <div class="q-text">Trong PowerPoint 2019, lệnh Insert → nhóm Illustrations → Chart → Pie dùng để làm gì?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Chèn hình tròn</span></div><div class="option-item"><span class="option-letter">B</span><span>Chèn biểu đồ hình tròn</span></div><div class="option-item"><span class="option-letter">C</span><span>Chèn hình Vuông</span></div><div class="option-item"><span class="option-letter">D</span><span>Chèn biểu đồ hình cột</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. Chèn biểu đồ hình tròn</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 78</span></div>
+  </div>
+  <div class="q-text">WWW là viết tắt của cụm từ nào sau đây?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Windows Wide Web</span></div><div class="option-item"><span class="option-letter">B</span><span>World Wide Web</span></div><div class="option-item"><span class="option-letter">C</span><span>World Wired Web</span></div><div class="option-item"><span class="option-letter">D</span><span>World Win Web</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>B. World Wide Web</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 79</span></div>
+  </div>
+  <div class="q-text">Khi tìm kiếm trên Google, ký hiệu nào dùng để bao quanh một cụm từ nhằm tìm cụm từ chính xác?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Cặp dấu ngoặc kép &quot;...&quot;.</span></div><div class="option-item"><span class="option-letter">B</span><span>Dấu &amp;</span></div><div class="option-item"><span class="option-letter">C</span><span>Dấu +</span></div><div class="option-item"><span class="option-letter">D</span><span>Dấu -</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>A. Cặp dấu ngoặc kép &quot;...&quot;.</strong></div>
+  </details>
+</div>
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-meta"><span class="q-num">Câu 80</span></div>
+  </div>
+  <div class="q-text">Khi dùng trình duyệt web trên Windows, phát biểu nào dưới đây sai?</div>
+  <div class="options-list"><div class="option-item"><span class="option-letter">A</span><span>Mở nhiều cửa sổ duyệt web cho nhiều địa chỉ web khác nhau</span></div><div class="option-item"><span class="option-letter">B</span><span>Vừa mở cửa sổ duyệt web, vừa chơi game trong lúc chờ trang web xuất hiện đầy đủ nội dung</span></div><div class="option-item"><span class="option-letter">C</span><span>Nhấn F5 để tải lại trang web hiện tại.</span></div><div class="option-item"><span class="option-letter">D</span><span>Nhấn nút Back để đóng cửa sổ trình duyệt</span></div></div>
+  <details class="static-ans">
+    <summary>👁️ Bấm để xem đáp án đúng</summary>
+    <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Nhấn nút Back để đóng cửa sổ trình duyệt — Nút Back dùng để quay lại trang web trước đó trong lịch sử tab, không phải để đóng cửa sổ trình duyệt.</strong></div>
+  </details>
+</div>
+    </div>
   </main>
 
   <aside class="sidebar">
@@ -556,21 +1503,23 @@
 </div>
 
 <script>
+document.body.classList.add('js-ready');
+
 const RAW_QUESTIONS = [{"id": 1, "q": "Trong mạng cục bộ, thiết bị nào thường được chia sẻ để nhiều máy tính cùng sử dụng cho việc in tài liệu?", "options": {"A": "Máy in", "B": "Micro", "C": "Webcam", "D": "Đĩa mềm"}, "ans": "A"}, {"id": 2, "q": "Thành phần nào sau đây KHÔNG thuộc bộ xử lý trung tâm của máy tính (CPU)", "options": {"A": "Khối số học và logic (ALU – Arithmetic Logic Unit).", "B": "Khối điều khiển (CU - Control Unit).", "C": "Bộ nhớ chính RAM.", "D": "Thanh ghi."}, "ans": "C", "exp": "CPU gồm 3 thành phần chính: Khối điều khiển (CU), Khối số học và logic (ALU) và Thanh ghi (Registers). RAM là bộ nhớ trong, nằm ngoài CPU."}, {"id": 3, "q": "Khi máy tính khởi động, các thành phần cần thiết của hệ điều hành được nạp vào đâu để thực thi?", "options": {"A": "RAM", "B": "Ổ đĩa cứng", "C": "Bộ nhớ ngoài", "D": "ROM"}, "ans": "A"}, {"id": 4, "q": "Các phần mềm: MS Word, MS Excel, MS Access, MS PowerPoint, Internet Explorer thuộc nhóm phần mềm nào?", "options": {"A": "Phần mềm hệ điều hành", "B": "Phần mềm hệ thống", "C": "Phần mềm cơ sở dữ liệu", "D": "Phần mềm ứng dụng"}, "ans": "D"}, {"id": 5, "q": "Người ta dùng phần mềm nào để xem có bao nhiêu ứng dụng đang chạy trên máy sử dụng hệ điều hành Windows?", "options": {"A": "Windows Manager", "B": "Task Manager", "C": "Internet Manager", "D": "Download Manager"}, "ans": "B"}, {"id": 6, "q": "Điều gì xảy ra khi một máy tính được đặt trong chế độ Sleep?", "options": {"A": "Giữ trạng thái làm việc trong RAM và đưa máy tính về chế độ tiêu thụ ít điện năng.", "B": "Duy trì trạng thái hiện hành của tất cả chương trình và tập tin trong đĩa cứng và tắt hệ thống", "C": "Máy tính được đăng xuất nhưng các chương trình vẫn đang chạy", "D": "Duy trì trạng thái hiện hành của tất cả chương trình và tập tin trong bộ nhớ và trong đĩa cứng và tắt hệ thống"}, "ans": "A", "exp": "Chế độ Sleep lưu trạng thái hiện tại vào RAM và duy trì nguồn điện cực thấp cho RAM để đánh thức nhanh; lưu vào ổ cứng rồi tắt hẳn là Hibernate."}, {"id": 7, "q": "Trong mạng máy tính, thuật ngữ WAN có nghĩa là gì:", "options": {"A": "Mạng cục bộ", "B": "Mạng diện rộng", "C": "Mạng toàn cầu", "D": "Mạng doanh nghiệp"}, "ans": "B"}, {"id": 8, "q": "Biện pháp nào sau đây giúp phát hiện và ngăn chặn virus máy tính?", "options": {"A": "Kết nối máy tính qua đường mạng", "B": "Thường xuyên truy cập Internet", "C": "Lấy thông tin từ các phương tiện lưu trữ ngoài.", "D": "Cài đặt và cập nhật phần mềm bảo vệ chống virus."}, "ans": "D"}, {"id": 9, "q": "Vì sao cần đổi mật khẩu ngay khi có dấu hiệu mật khẩu đã bị lộ?", "options": {"A": "Để dễ nhớ", "B": "Hạn chế kẻ khác tiếp tục truy cập bằng mật khẩu đã bị lộ.", "C": "Để hệ thống hoạt động nhanh", "D": "Để đánh lừa kẻ xấu"}, "ans": "B"}, {"id": 10, "q": "Thuật ngữ bản quyền/quyền tác giả trong tiếng anh là gì:", "options": {"A": "copyright", "B": "copyword", "C": "copyleft", "D": "firewall"}, "ans": "A"}, {"id": 11, "q": "Trong Windows 11, để xem danh sách ứng dụng đã cài đặt trong Settings, lựa chọn nào sau đây là đúng?", "options": {"A": "Start → Settings → System → Display", "B": "Start → Settings → Apps → Installed apps", "C": "Start → Settings → Personalization → Start", "D": "Start → Settings → Windows Update"}, "ans": "B"}, {"id": 12, "q": "Thuộc tính chỉ đọc của một tập tin có ý nghĩa là gì?", "options": {"A": "Xem được nội dung, nhưng không cho chỉnh sửa.", "B": "Không xem được nội dung file đó", "C": "Cho phép xem, sửa, xoá nội dung file đó", "D": "Không cho phép sao chép, di chuyển file đó"}, "ans": "A"}, {"id": 13, "q": "Bạn hãy cho biết, phát biểu nào sau đây về “thùng rác” trong Windows là đúng?", "options": {"A": "Các tệp tin trong thùng rác có thể được khôi phục lại trong vòng 1 tháng trước khi bị thùng rác xóa hoàn toàn", "B": "Có thể khôi phục các tập tin nếu chúng vẫn còn trong Recycle Bin và chưa bị xóa vĩnh viễn.", "C": "Không thể khôi phục nhiều tập tin trong thùng rác cùng một lúc.", "D": "Các file âm thanh, hình ảnh không thể cho vào thùng rác."}, "ans": "B"}, {"id": 14, "q": "Bạn hãy cho biết tổ hợp phím nào được sử dụng để chuyển nhanh giữa các cửa sổ ứng dụng đang mở:", "options": {"A": "Ctrl + Tab", "B": "Ctrl + Shift", "C": "Alt + Tab", "D": "Alt + Shift"}, "ans": "C", "exp": "Alt + Tab chuyển nhanh giữa các cửa sổ ứng dụng đang mở (Ctrl + Tab dùng để chuyển tab trong trình duyệt/ứng dụng)."}, {"id": 15, "q": "Trong Windows Explorer, thanh nào hiển thị đường dẫn của thư mục đang mở?", "options": {"A": "Address", "B": "Search", "C": "Menu", "D": "Title"}, "ans": "A"}, {"id": 16, "q": "Trong hệ thống tập tin thông thường của Windows, thao tác nào sau đây không phù hợp với cấu trúc thư mục và tập tin?", "options": {"A": "Thư mục cha và thư mục con có tên trùng nhau", "B": "Một đĩa cứng vật lý có thể phân chia thành nhiều phân vùng ổ đĩa", "C": "Trong một thư mục có cả thư mục con và tập tin", "D": "Tạo một tập tin có chứa thư mục con."}, "ans": "D", "exp": "Trong hệ thống tệp Windows, thư mục (Folder) có thể chứa thư mục con và tệp tin, còn tệp tin (File) không thể chứa thư mục con."}, {"id": 17, "q": "Vừa giữ phím Ctrl, vừa kéo thả một Shortcut trên nền Desktop, để thực hiện?", "options": {"A": "Sao chép Shortcut", "B": "Kéo Shortcut đi", "C": "Di chuyển Shortcut", "D": "Xoá Shortcut"}, "ans": "A", "exp": "Giữ Ctrl + kéo thả sẽ sao chép (Copy); giữ Shift + kéo thả sẽ di chuyển (Move); giữ Alt + kéo thả sẽ tạo Shortcut."}, {"id": 18, "q": "Trong Microsoft Word 2019 trên Windows, tổ hợp phím nào mở trang Print có vùng xem trước khi in?", "options": {"A": "Ctrl + Alt + P", "B": "Ctrl + P", "C": "Ctrl + Alt + Format", "D": "Ctrl + Alt + 1"}, "ans": "B"}, {"id": 19, "q": "Trong Microsoft Word 2019, tổ hợp phím Ctrl + S được thay cho lệnh nào sau đây:", "options": {"A": "Vào File/Save As", "B": "Vào File/Save", "C": "Vào File/Open", "D": "Vào File/Close"}, "ans": "B"}, {"id": 20, "q": "Trong Microsoft Word 2019, công dụng của tổ hơp phím Ctrl + H khi đang soạn thảo văn bản là:", "options": {"A": "Tạo khoảng cách giữa các dòng", "B": "Mở chức năng tìm kiếm và thay thế văn bản.", "C": "Chuyển tới một trang mới", "D": "Mở chức năng tìm kiếm văn bản"}, "ans": "B", "exp": "Ctrl + H mở hộp thoại Find and Replace (Tìm kiếm và thay thế); Ctrl + F chỉ mở tìm kiếm."}, {"id": 21, "q": "Trong Microsoft Word 2019, tài liệu được lưu mặc định với phần mở rộng nào?", "options": {"A": "*.xlsx", "B": "*.docx", "C": "*.pptx", "D": "*.txt"}, "ans": "B"}, {"id": 22, "q": "Trong Microsoft Word 2019, để ngay lập tức đưa con trỏ về đầu dòng đầu tiên của văn bản, người ta sử dụng tổ hợp phím:", "options": {"A": "Shift + Home", "B": "Alt + Home", "C": "Ctrl + Home", "D": "Ctrl + Alt + Home"}, "ans": "C", "exp": "Home đưa con trỏ về đầu dòng hiện tại; Ctrl + Home đưa con trỏ về đầu dòng đầu tiên của toàn bộ văn bản."}, {"id": 23, "q": "Trong Microsoft Word 2019, để chèn một công thức toán học bằng Equation, thực hiện lệnh nào?", "options": {"A": "Vào Insert  Trong nhóm Equation Symbol", "B": "Vào Insert  Trong nhómEquation  Shapes", "C": "Vào Insert  Trong nhóm Picture  Equation", "D": "Vào Insert  Trong nhóm Symbols  Equation."}, "ans": "D"}, {"id": 24, "q": "Trong Microsoft Word 2019, để chia cột cho đoạn văn bản, sau khi chọn đoạn văn, người ta thực hiện:", "options": {"A": "Vào Layout  Trong nhóm Page Setup  Columns", "B": "Vào Home  Trong nhóm Format  Columns", "C": "Vào View  trong nhóm Setup  Columns", "D": "Vào Page Setup  Trong nhóm Page Layout  Columns"}, "ans": "A"}, {"id": 25, "q": "Trong Microsoft Word 2019, để chèn một tiêu đề ở lề trên của mỗi trang trong văn bản đang mở, người ta thực hiện:", "options": {"A": "Vào Insert  nhóm Header & Footer  Header.", "B": "Vào Insert  nhóm Header & Footer  Footer.", "C": "Vào Insert  Trong  nhóm Header and Footer  Footer", "D": "Vào Insert  Trong nhóm Footer and Footer  Footer"}, "ans": "A"}, {"id": 26, "q": "Trong Microsoft Word 2019, để chèn ảnh vào văn bản, người ta thực hiện:", "options": {"A": "Vào Insert  nhóm Illustrations  Pictures.", "B": "Vào Insert  Trong nhóm Illustrations  SmartArt", "C": "Vào Insert  Trong nhóm Illustrations  ClipArt", "D": "Vào Insert  Trong nhóm Illustrations Screenshot"}, "ans": "A"}, {"id": 27, "q": "Với các ô dùng căn chỉnh General mặc định và dữ liệu được Excel 2019 nhận đúng kiểu, phát biểu nào sau đây sai?", "options": {"A": "Dữ liệu kiểu số sẽ mặc nhiên căn thẳng lề trái", "B": "Dữ liệu kiểu kí tự sẽ mặc nhiên căn thẳng lề trái", "C": "Dữ liệu kiểu thời gian sẽ mặc nhiên căn thẳng lề phải", "D": "Dữ liệu kiểu ngày tháng sẽ mặc nhiên căn thẳng lề phải"}, "ans": "A", "exp": "Mặc định (General) trong Excel: dữ liệu kiểu Số, Ngày tháng, Thời gian căn lề PHẢI; dữ liệu kiểu Ký tự (văn bản) căn lề TRÁI. Do đó A sai."}, {"id": 28, "q": "Trong Excel 2019, một ô chứa số dương được định dạng Number hiển thị #####. Nguyên nhân phù hợp nhất là gì?", "options": {"A": "Chương trình bảng tính bị nhiễm virus.", "B": "Công thức nhập sai và Microsoft Excel thông báo lỗi", "C": "Hàng chứa ô đó có độ cao quá thấp nên không hiển thị hết chữ số", "D": "Cột chứa ô đó có độ rộng quá hẹp nên không hiển thị hết chữ số"}, "ans": "D", "exp": "Lỗi ##### xuất hiện khi độ rộng cột quá hẹp không đủ hiển thị hết giá trị số hoặc ngày giờ."}, {"id": 29, "q": "Trong Microsoft Excel, hàm nào sau đây dùng để lấy một số ký tự từ bên trái của chuỗi văn bản?", "options": {"A": "RIGHT()", "B": "MID()", "C": "LEFT()", "D": "LEN()"}, "ans": "C"}, {"id": 30, "q": "Cho ô A1 chứa chuỗi văn bản \"TIN HOC VAN PHONG\". Công thức =LEN(A1) trả về kết quả nào?", "options": {"A": "13", "B": "14", "C": "15", "D": "16"}, "ans": "B", "exp": "Theo ngân hàng đề gốc chọn B (14 ký tự chữ cái). Lưu ý: trên Excel thực tế hàm LEN tính cả 3 dấu cách nên trả về 17."}, {"id": 31, "q": "Cho ô A1 chứa chuỗi \"EXCEL2026\". Công thức =MID(A1,6,4) trả về kết quả nào?", "options": {"A": "EXCEL", "B": "2026", "C": "CEL2", "D": "026"}, "ans": "B", "exp": "Chuỗi 'EXCEL2026': ký tự thứ 6 là '2', lấy 4 ký tự từ vị trí thứ 6 cho kết quả '2026'."}, {"id": 32, "q": "Trong Excel 2019, ô B2 chứa giá trị ngày được Excel nhận đúng là ngày 14 tháng 7 năm 2016. Công thức =DAY(B2)-MONTH(B2) trả về bao nhiêu?", "options": {"A": "6", "B": "7", "C": "8", "D": "9"}, "ans": "B", "exp": "DAY(14/07/2016) = 14; MONTH(14/07/2016) = 7 → 14 - 7 = 7."}, {"id": 33, "q": "Trong Microsoft PowerPoint 2019, muốn trình chiếu từ trang đầu tiên, thực hiện:", "options": {"A": "Vào Home  Start Slide Show", "B": "Vào Home  Trong nhóm Slide  Show From Beginning", "C": "Vào Slide Show  Trong nhóm Start Slide Show  From Beginning.", "D": "Vào Slide Show Trong nhóm Start Slide  From Beginning"}, "ans": "C"}, {"id": 34, "q": "Trong Microsoft PowerPoint 2019, để tạo hiệu ứng hoạt hình cho một đối tượng trên trang chiếu, ta thực hiện theo trình tự nào sau đây?", "options": {"A": "Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Animations Chọn hiệu ứng phù hợp trong nhóm Animation.", "B": "Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Slide Show  Chọn hiệu ứng phù hợp.", "C": "Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Transitions  Chọn hiệu ứng phù hợp.", "D": "Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Insert  Chọn Animation  Chọn hiệu ứng phù hợp."}, "ans": "A"}, {"id": 35, "q": "Trong Microsoft PowerPoint 2019, để tạo thêm 1 trang thuyết trình (slide) mới, người ta sử dụng tổ hợp phím:", "options": {"A": "Ctrl + O", "B": "Ctrl + P", "C": "Ctrl + N", "D": "Ctrl + M"}, "ans": "D", "exp": "Trong PowerPoint: Ctrl + M tạo slide mới; Ctrl + N tạo bài thuyết trình (file) mới."}, {"id": 36, "q": "Trong Microsoft PowerPoint 2019, thẻ Transitions dùng để làm gì?", "options": {"A": "Định dạng giao diện của Slide", "B": "Thiết lập hiệu ứng chuyển tiếp giữa các slide.", "C": "Định dạng hiệu ứng cho các đối tượng trên Slide", "D": "Định dạng nội dung Slide"}, "ans": "B"}, {"id": 37, "q": "Trong Microsoft PowerPoint 2019, để chèn một tệp âm thanh có sẵn trên máy tính vào trang chiếu, ta thực hiện theo trình tự nào sau đây?", "options": {"A": "Chọn thẻ Insert → Nhóm Media → Audio → Audio on My PC.", "B": "Chọn thẻ Insert → Nhóm Illustrations → Audio → Audio on My PC .", "C": "Chọn thẻ Insert → Nhóm Symbols → Audio → Audio on My PC.", "D": "Chọn thẻ Insert → Nhóm Illustrations → Audio on My PC"}, "ans": "A"}, {"id": 38, "q": "Trong mạng Internet, các thành phần của một tên miền (Domain Name) được phân cách với nhau bằng ký tự nào sau đây?", "options": {"A": "Dấu chấm (.)", "B": "Dấu phẩy (,)", "C": "Dấu thăng (#)", "D": "Dấu a còng (@)"}, "ans": "A"}, {"id": 39, "q": "Tên miền có đuôi .edu.vn thường gắn với lĩnh vực nào ở Việt Nam?", "options": {"A": "Lĩnh vực chính phủ ở Việt Nam", "B": "Lĩnh vực giáo dục ở Việt Nam", "C": "Lĩnh vực cung cấp thông tin ở Việt Nam", "D": "Thuộc về các tổ chức khác"}, "ans": "B"}, {"id": 40, "q": "Trong Microsoft Excel 2019, ô A2 chứa điểm trung bình của sinh viên là 7,5. Cho công thức:\n=IF(A2>=8,\"Giỏi\",IF(A2>=6.5,\"Khá\",\"Trung bình\"))\nKết quả trả về của công thức trên là gì?", "options": {"A": "Giỏi", "B": "Khá", "C": "Trung bình", "D": "FALSE"}, "ans": "B", "exp": "A2 = 7,5 < 8 (sai điều kiện 1) → xét nhánh sau: 7,5 >= 6,5 (đúng) → trả về 'Khá'."}, {"id": 41, "q": "Trong Microsoft Excel 2019, ô A2 chứa điểm lý thuyết là 7, ô B2 chứa điểm thực hành là 4. Cho công thức:\n=IF(AND(A2>=5,B2>=5),\"Đạt\",\"Không đạt\")\nKết quả trả về của công thức trên là gì?", "options": {"A": "Đạt", "B": "TRUE", "C": "FALSE", "D": "Không đạt"}, "ans": "D", "exp": "Hàm AND yêu cầu cả hai điều kiện đúng: A2=7 >= 5 (Đúng) và B2=4 >= 5 (Sai) → AND trả về FALSE → nhận giá trị 'Không đạt'."}, {"id": 42, "q": "Trong Microsoft Excel 2019, ô A2 chứa điểm Toán là 4, ô B2 chứa điểm Tin học là 8. Cho công thức:\n=IF(OR(A2>=8,B2>=8),\"Được khen thưởng\",\"Không được khen thưởng\")\nKết quả trả về của công thức trên là gì?", "options": {"A": "Không được khen thưởng", "B": "FALSE", "C": "Được khen thưởng", "D": "TRUE"}, "ans": "C", "exp": "Hàm OR chỉ cần ít nhất 1 điều kiện đúng: B2=8 >= 8 (Đúng) → OR trả về TRUE → nhận giá trị 'Được khen thưởng'."}, {"id": 43, "q": "Trong Microsoft Excel 2019, ô A2 chứa giá trị ngày giờ 15/10/2026 14:35:20 (được Excel nhận diện đúng định dạng ngày giờ). Kết quả của công thức =HOUR(A2)+DAY(A2)+MONTH(A2) là bao nhiêu?", "options": {"A": "39", "B": "35", "C": "29", "D": "49"}, "ans": "A", "exp": "HOUR(A2) = 14, DAY(A2) = 15, MONTH(A2) = 10 → 14 + 15 + 10 = 39."}, {"id": 44, "q": "Trong Microsoft Excel 2019, phát biểu nào sau đây mô tả đúng chức năng của các hàm DAY, MONTH, YEAR và WEEKDAY?", "options": {"A": "Hàm DAY trả về tháng, MONTH trả về ngày, YEAR trả về năm và WEEKDAY trả về số tuần trong năm.", "B": "Hàm DAY trả về ngày, MONTH trả về tháng, YEAR trả về năm và WEEKDAY trả về số thứ tự của ngày trong tuần.", "C": "Hàm DAY trả về ngày, MONTH trả về phút, YEAR trả về năm và WEEKDAY trả về số ngày trong tháng.", "D": "Hàm DAY trả về ngày, MONTH trả về tháng, YEAR trả về giờ và WEEKDAY trả về số tuần trong tháng."}, "ans": "B"}, {"id": 45, "q": "Trong Microsoft Excel 2019, phát biểu nào sau đây mô tả đúng sự khác nhau giữa hàm VLOOKUP và HLOOKUP?", "options": {"A": "Hàm VLOOKUP tìm kiếm dữ liệu theo hàng ngang, còn HLOOKUP tìm kiếm dữ liệu theo cột dọc.", "B": "Hàm VLOOKUP tìm kiếm dữ liệu theo cột dọc, còn HLOOKUP tìm kiếm dữ liệu theo hàng ngang.", "C": "Cả hai hàm VLOOKUP và HLOOKUP đều chỉ dùng để tính tổng các giá trị trong bảng dữ liệu.", "D": "Cả hai hàm VLOOKUP và HLOOKUP đều chỉ dùng để đếm số ô chứa dữ liệu trong bảng."}, "ans": "B", "exp": "VLOOKUP (Vertical Lookup) dò tìm theo cột dọc; HLOOKUP (Horizontal Lookup) dò tìm theo hàng ngang."}, {"id": 46, "q": "Trong hệ điều hành Windows 10, khi mở Control Panel ở chế độ hiển thị biểu tượng (Large icons hoặc Small icons), mục nào sau đây được sử dụng để thiết lập chế độ tiết kiệm năng lượng cho máy tính?", "options": {"A": "Display", "B": "System", "C": "Devices and Printers", "D": "Power Options"}, "ans": "D"}, {"id": 47, "q": "Đơn vị nào sau đây dùng để đo tốc độ truyền dữ liệu qua mạng?", "options": {"A": "MHz", "B": "RAM", "C": "kbit/s (kilobit trên giây, thường viết kbps).", "D": "GB"}, "ans": "C"}, {"id": 48, "q": "Trong lĩnh vực công nghệ thông tin và truyền thông, SMS là chữ viết tắt của cụm từ tiếng Anh nào sau đây?", "options": {"A": "Short Message Service.", "B": "Short Messenger Share.", "C": "Short Messenger Shop.", "D": "Short Messenger Site."}, "ans": "A"}, {"id": 49, "q": "Trong các mật khẩu sau đây, mật khẩu nào có mức độ bảo mật thấp nhất do sử dụng dãy số liên tiếp dễ đoán?", "options": {"A": "a921680b", "B": "123c2518", "C": "abc123DE", "D": "12345678"}, "ans": "D"}, {"id": 50, "q": "Căn cứ nào sau đây xác định quyền sử dụng hợp pháp một phần mềm?", "options": {"A": "Phần mềm có số serial bất kỳ.", "B": "Phần mềm có mã nhận diện sản phẩm.", "C": "Giấy phép hoặc điều khoản sử dụng hợp lệ cho phép người dùng sử dụng phần mềm.", "D": "Phần mềm đã được sao chép vào máy tính."}, "ans": "C"}, {"id": 51, "q": "Sau khi đã thử khởi động lại và cập nhật mà ứng dụng vẫn liên tục bị lỗi, cách nào dưới đây phù hợp nhất nếu cần cài đặt lại?", "options": {"A": "Di chuyển ứng dụng sang vị trí khác sau đó cài đặt lại", "B": "Gỡ bỏ cài đặt (uninstall) sau đó cài đặt lại phần mềm", "C": "Xóa (delete) ứng dụng sau đó cài đặt lại", "D": "Sao chép ứng dụng sang vị trí khác sau đó cài đặt lại"}, "ans": "B"}, {"id": 52, "q": "Trong hệ đếm, số 93 ở hệ thập phân (hệ cơ số 10) được biểu diễn dưới dạng số nhị phân (hệ cơ số 2) nào sau đây?", "options": {"A": "1011101", "B": "1011011", "C": "1101101", "D": "1011110"}, "ans": "A", "exp": "93 = 64 + 16 + 8 + 4 + 1 = 2⁶ + 2⁴ + 2³ + 2² + 2⁰ → biểu diễn nhị phân 7 bit là 1011101."}, {"id": 53, "q": "Để dễ nhận biết và tra cứu tài liệu, tên tập tin nên thể hiện thông tin nào sau đây?", "options": {"A": "Nội dung chính của file", "B": "Đánh theo số thứ tự của file", "C": "Ngày tháng hoàn thành file đó", "D": "Tên tác giả của file"}, "ans": "A"}, {"id": 54, "q": "Trong hệ điều hành Windows 10, để tạo một thư mục mới trong File Explorer bằng menu chuột phải, người dùng thực hiện thao tác nào sau đây?", "options": {"A": "Nhấn chuột phải vào vùng trống → New → Shortcut.", "B": "Nhấn chuột phải vào vùng trống → New → Text Document.", "C": "Nhấn chuột phải vào vùng trống → New → Folder.", "D": "Nhấn chuột phải vào vùng trống → New → Create Folder."}, "ans": "C"}, {"id": 55, "q": "Trong hệ điều hành Windows 10, để tìm kiếm một tệp tin trên máy tính bằng chức năng tìm kiếm của Windows, người dùng thực hiện thao tác nào sau đây?", "options": {"A": "Nhấn tổ hợp phím Windows + R và nhập tên tệp tin.", "B": "Nhấn vào biểu tượng Search (hình kính lúp) trên thanh tác vụ (Taskbar) và nhập tên tệp tin cần tìm.", "C": "Mở Control Panel và nhập tên tệp tin cần tìm.", "D": "Mở Settings và chọn mục Windows Update."}, "ans": "B"}, {"id": 56, "q": "Để chọn các thư mục và tập tin không liền kề nhau, giữ phím nào khi nhấp chuột trái vào từng mục?", "options": {"A": "Alt", "B": "Ctrl + Alt", "C": "Ctrl", "D": "Shift"}, "ans": "C", "exp": "Giữ Ctrl để chọn các mục không liền kề; giữ Shift để chọn một dải các mục liền kề nhau."}, {"id": 57, "q": "Trong hệ điều hành Windows 10, quyền nào sau đây cho phép người dùng xem danh sách các tệp tin và thư mục con bên trong một thư mục nhưng không cho phép chỉnh sửa hoặc xóa nội dung?", "options": {"A": "Full Control", "B": "Modify", "C": "Read & Execute", "D": "Write"}, "ans": "C"}, {"id": 58, "q": "Trong Microsoft Excel 2019, hàm nào sau đây được sử dụng để đếm số ô chứa giá trị số trong một vùng dữ liệu?", "options": {"A": "COUNTA()", "B": "COUNTIF()", "C": "COUNT()", "D": "SUM()"}, "ans": "C", "exp": "COUNT() đếm ô chứa giá trị số; COUNTA() đếm ô không trống (cả chữ và số); COUNTIF() đếm theo điều kiện."}, {"id": 59, "q": "Trong Word 2019, thiết lập Spacing trong hộp thoại Paragraph dùng để làm gì?", "options": {"A": "Bôi đen đoạn văn bản cần định dạng", "B": "Mở hộp thoại định dạng Font chữ", "C": "Điều chỉnh khoảng cách giữa các đoạn, các dòng trên văn bản", "D": "Gạch chân dưới chân các ký tự"}, "ans": "C"}, {"id": 60, "q": "Trong Microsoft Word 2019, để đưa con trỏ soạn thảo về cuối dòng hiện tại, người ta nhấn phím:", "options": {"A": "Enter", "B": "End", "C": "Home", "D": "Ctrl+End"}, "ans": "B", "exp": "End đưa con trỏ về cuối dòng hiện tại; Ctrl + End đưa con trỏ về cuối toàn bộ văn bản."}, {"id": 61, "q": "Trong Microsoft Word 2019, để lưu văn bản với tên khác, người ta sử dụng tổ hợp phím:", "options": {"A": "Ctrl + F3", "B": "Ctrl + S", "C": "Ctrl + M", "D": "F12"}, "ans": "D", "exp": "Phím F12 mở nhanh hộp thoại Save As (Lưu văn bản với tên khác/vị trí khác)."}, {"id": 62, "q": "Trong Microsoft Word 2019, khi lựa chọn gõ tiếng Việt với bảng mã Unicode, những phông chữ nào sau đây có thể hiển thị tiếng Việt:", "options": {"A": ".Vn Times,. Vn Arial,. Vn Courier", "B": ".Vn Times, Times New Roman, Arial", "C": ".VNI times, Arial,. Vn Avant", "D": "Tahoma, Verdana, Times New Roman"}, "ans": "D", "exp": "Bộ phông chữ Unicode chuẩn gồm Times New Roman, Arial, Tahoma, Verdana... (các phông bắt đầu bằng .Vn thuộc bảng mã TCVN3, VNI- thuộc bảng mã VNI)."}, {"id": 63, "q": "Trong Microsoft Word 2019, để gạch chân một đoạn văn bản đang chọn với nét đôi, người ta sử dụng tổ hợp phím:", "options": {"A": "Ctrl + Shift + D", "B": "Ctrl + Shift + U", "C": "Ctrl + U", "D": "Ctrl + Shift + A"}, "ans": "A", "exp": "Ctrl + U gạch chân nét đơn; Ctrl + Shift + D gạch chân nét đôi (Double underline); Ctrl + Shift + W gạch chân từng từ."}, {"id": 64, "q": "Trong Microsoft Word 2019, muốn định dạng trang văn bản:", "options": {"A": "Layout → nhóm Page Setup → mở hộp thoại Page Setup.", "B": "Vào File → nhóm Page Setup → mở hộp thoại Page Setup", "C": "Vào Home → nhóm Page Setup → mở hộp thoại Page Setup", "D": "Vào View → nhóm Page Setup → mở hộp thoại Page Setup"}, "ans": "A"}, {"id": 65, "q": "Trong Microsoft Word 2019, nút Format Painter (có hình chổi quét) trên thanh công cụ Home có chức năng nào:", "options": {"A": "Đánh dấu văn bản", "B": "Sao chép định dạng", "C": "Thay đổi nền văn bản", "D": "In đậm kí tự"}, "ans": "B"}, {"id": 66, "q": "Trong Microsoft Word 2019, hộp thoại nào sau đây cho phép thiết lập đường viền cho đoạn văn bản, đường viền trang và màu nền thông qua các thẻ Borders, Page Border và Shading?", "options": {"A": "Borders and Shading", "B": "Bullets and Numbering", "C": "Page Borders", "D": "Tabs"}, "ans": "A"}, {"id": 67, "q": "Thuật ngữ nào sau đây không phải tên một thành phần cơ bản của bảng tính Excel 2019?", "options": {"A": "WorkBook", "B": "WorkSheet", "C": "Workdocument", "D": "Cell."}, "ans": "C"}, {"id": 68, "q": "Trong Microsoft Excel 2019, địa chỉ B$3 là địa chỉ gì:", "options": {"A": "Tương đối", "B": "Tuyệt đối", "C": "Hỗn hợp", "D": "Biểu diễn sai"}, "ans": "C", "exp": "B$3 cố định hàng 3 ($3) và để cột B tự do → địa chỉ hỗn hợp (Mixed reference)."}, {"id": 69, "q": "Trong Microsoft Excel 2019, khi nhập công thức vào ô tính và nhấn Enter, nếu xuất hiện thông báo lỗi #N/A thì điều đó có ý nghĩa gì?", "options": {"A": "Công thức chứa tên hàm không hợp lệ.", "B": "Giá trị cần tìm không có hoặc không sẵn có, thường gặp khi hàm dò tìm không tìm thấy kết quả phù hợp.", "C": "Công thức sử dụng kiểu dữ liệu không phù hợp.", "D": "Công thức thực hiện phép chia cho số 0."}, "ans": "B"}, {"id": 70, "q": "Trong Microsoft Excel 2019, để tính bình quân cho cột Tổng Lương từ E6 đến E12, người ta sử dụng công thức nào:", "options": {"A": "=SUM(E6:E12)", "B": "=AVG(E6:E12)", "C": "=AVERAGE(E6+E12)", "D": "=AVERAGE(E6:E12)"}, "ans": "D", "exp": "Hàm tính trung bình cộng trong Excel là =AVERAGE(vùng_dữ_liệu), tức =AVERAGE(E6:E12)."}, {"id": 71, "q": "Trong Microsoft Excel 2019, với thiết lập sử dụng dấu phẩy (,) để phân cách các đối số của hàm, công thức nào sau đây trả về kết quả bằng 0?", "options": {"A": "=IF(AND(1>2,3>4),1,2)", "B": "=IF(AND(1>2,3>4),1,3)", "C": "=IF(OR(1>2,2>1),1,0)", "D": "=IF(OR(1>2,2<1),1,0)"}, "ans": "D", "exp": "Ở đáp án D: OR(1>2, 2<1) có cả 2 vế đều Sai → OR trả về FALSE → hàm IF lấy đối số thứ 3 là 0."}, {"id": 72, "q": "Trong Excel 2019, ô A1 chứa số 9.325 (dấu chấm là dấu thập phân). Công thức =ROUND(A1,2) trả về bao nhiêu?", "options": {"A": "9.33", "B": "9.00", "C": "9.30", "D": "9.31"}, "ans": "A", "exp": "ROUND(9.325, 2) làm tròn đến 2 chữ số thập phân: chữ số thứ 3 là 5 nên làm tròn lên thành 9.33."}, {"id": 73, "q": "Trong PowerPoint 2019, chức năng chính của Slide Master là gì?", "options": {"A": "Quản lý thiết kế chung như phông chữ, màu sắc, nền và các bố cục liên quan cho các slide.", "B": "Thiết lập các thông số cho các trang in", "C": "Sắp xếp vị trí của các header, footer", "D": "Tạo hiệu ứng chuyển đổi giữa các trang"}, "ans": "A"}, {"id": 74, "q": "Trong Microsoft PowerPoint 2019, Ribbon Animations dùng để", "options": {"A": "Tạo hiệu ứng động cho đối tượng trong Slide", "B": "Tạo hiệu ứng chuyển trang cho các Slide trong bài trình diễn", "C": "Đưa hình ảnh hoặc âm thanh vào bài trình diễn", "D": "Định dạng cách bố trí các khối văn bản, hình ảnh, đồ thị … cho một Slide"}, "ans": "A"}, {"id": 75, "q": "Trong Microsoft PowerPoint 2019, chức năng nào cho phép thay đổi bố cục của trang thuyết trình (slide) đã chọn:", "options": {"A": "Vào Home → Trong nhóm Slides → Layout.", "B": "Vào Home → Trong nhóm Slides → New Slide", "C": "Vào Home → Trong nhóm Slides → Reset", "D": "Vào Home → Trong nhóm Slides → Reset Layout"}, "ans": "A"}, {"id": 76, "q": "Trong Microsoft PowerPoint 2019, để chèn số thứ tự trang chiếu (Slide Number), ngày giờ (Date and Time) và nội dung chân trang (Footer) vào các trang chiếu, người dùng thực hiện thao tác nào sau đây?", "options": {"A": "Chọn thẻ Insert → Nhóm Text → Header & Footer → Chọn thẻ Slide.", "B": "Chọn thẻ Home → Nhóm Text → Header & Footer → Chọn thẻ Slide.", "C": "Chọn thẻ View → Nhóm Text → Header & Footer → Chọn thẻ Slide.", "D": "Chọn thẻ Design → Nhóm Text → Header & Footer → Chọn thẻ Slide."}, "ans": "A"}, {"id": 77, "q": "Trong PowerPoint 2019, lệnh Insert → nhóm Illustrations → Chart → Pie dùng để làm gì?", "options": {"A": "Chèn hình tròn", "B": "Chèn biểu đồ hình tròn", "C": "Chèn hình Vuông", "D": "Chèn biểu đồ hình cột"}, "ans": "B"}, {"id": 78, "q": "WWW là viết tắt của cụm từ nào sau đây?", "options": {"A": "Windows Wide Web", "B": "World Wide Web", "C": "World Wired Web", "D": "World Win Web"}, "ans": "B"}, {"id": 79, "q": "Khi tìm kiếm trên Google, ký hiệu nào dùng để bao quanh một cụm từ nhằm tìm cụm từ chính xác?", "options": {"A": "Cặp dấu ngoặc kép \"...\".", "B": "Dấu &", "C": "Dấu +", "D": "Dấu -"}, "ans": "A"}, {"id": 80, "q": "Khi dùng trình duyệt web trên Windows, phát biểu nào dưới đây sai?", "options": {"A": "Mở nhiều cửa sổ duyệt web cho nhiều địa chỉ web khác nhau", "B": "Vừa mở cửa sổ duyệt web, vừa chơi game trong lúc chờ trang web xuất hiện đầy đủ nội dung", "C": "Nhấn F5 để tải lại trang web hiện tại.", "D": "Nhấn nút Back để đóng cửa sổ trình duyệt"}, "ans": "D", "exp": "Nút Back dùng để quay lại trang web trước đó trong lịch sử tab, không phải để đóng cửa sổ trình duyệt."}];
 
-const STORAGE_KEY = 'tin_hoc_quiz_state_v1';
+const STORAGE_KEY = 'tin_hoc_quiz_state_v2';
 
 let state = {
-  mode: 'practice', // 'practice' | 'exam'
+  mode: 'practice',
   shuffleQ: false,
   shuffleOpt: false,
   showAllAns: false,
   examSubmitted: false,
   limit: 80,
-  order: [], // array of question objects with mapped options
-  userAnswers: {}, // { [qId]: 'A' | 'B' | 'C' | 'D' (current display letter) }
-  revealed: {}, // { [qId]: true }
-  flagged: {}, // { [qId]: true }
+  order: [],
+  userAnswers: {},
+  revealed: {},
+  flagged: {},
   seconds: 0,
   theme: 'light'
 };
@@ -720,7 +1669,6 @@ function updateStats() {
 }
 
 function renderAll() {
-  // Sync toolbar active buttons
   document.getElementById('modePractice').classList.toggle('active', state.mode === 'practice');
   document.getElementById('modeExam').classList.toggle('active', state.mode === 'exam');
   document.getElementById('btnShuffleQ').classList.toggle('active', state.shuffleQ);
@@ -747,7 +1695,6 @@ function renderAll() {
     const isWrong = chosen && chosen !== qObj.ans;
     const showGraded = (state.mode === 'practice' && chosen) || (state.mode === 'exam' && state.examSubmitted && chosen);
 
-    // Sidebar button
     const nBtn = document.createElement('button');
     nBtn.className = 'nav-btn';
     nBtn.textContent = idx + 1;
@@ -764,7 +1711,6 @@ function renderAll() {
     };
     navGrid.appendChild(nBtn);
 
-    // Filter check
     if (filter === 'unanswered' && chosen) return;
     if (filter === 'correct' && !(showGraded && isCorrect)) return;
     if (filter === 'wrong' && !(showGraded && isWrong)) return;
@@ -869,7 +1815,6 @@ function retryWrong() {
   resetQuiz(wrongQuestions);
 }
 
-// Event Listeners
 document.getElementById('modePractice').onclick = () => {
   state.mode = 'practice';
   state.examSubmitted = false;
@@ -938,7 +1883,6 @@ document.getElementById('btnTheme').onclick = () => {
   saveState();
 };
 
-// Init
 loadState();
 applyTheme();
 updateTimerDisplay();
