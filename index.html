@@ -2,64 +2,79 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn Tập Trắc Nghiệm Tin Học (80 Câu)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ôn Trắc Nghiệm Tin Học • 80 Câu</title>
 <style>
   :root {
-    --bg: #f1f5f9;
+    --bg: #f3f5f9;
     --surface: #ffffff;
     --surface-2: #f8fafc;
+    --surface-3: #eef2f6;
     --text: #0f172a;
     --text-muted: #64748b;
     --border: #e2e8f0;
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --primary-soft: #eff6ff;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: rgba(79, 70, 229, 0.10);
+    --primary-border: rgba(79, 70, 229, 0.35);
     --success: #16a34a;
-    --success-soft: #dcfce7;
-    --success-border: #86efac;
+    --success-soft: rgba(22, 163, 74, 0.12);
+    --success-border: rgba(22, 163, 74, 0.45);
     --danger: #dc2626;
-    --danger-soft: #fee2e2;
-    --danger-border: #fca5a5;
+    --danger-soft: rgba(220, 38, 38, 0.11);
+    --danger-border: rgba(220, 38, 38, 0.45);
     --warning: #d97706;
-    --warning-soft: #fef3c7;
-    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-    --radius: 12px;
+    --warning-soft: rgba(217, 119, 6, 0.14);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    --radius: 16px;
+    --radius-sm: 12px;
   }
 
   [data-theme="dark"] {
-    --bg: #0b1120;
-    --surface: #1e293b;
-    --surface-2: #0f172a;
-    --text: #f1f5f9;
+    --bg: #090d16;
+    --surface: #111827;
+    --surface-2: #182234;
+    --surface-3: #1f2b42;
+    --text: #f8fafc;
     --text-muted: #94a3b8;
-    --border: #334155;
-    --primary: #3b82f6;
-    --primary-hover: #60a5fa;
-    --primary-soft: rgba(59, 130, 246, 0.16);
+    --border: #263248;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --primary-soft: rgba(99, 102, 241, 0.16);
+    --primary-border: rgba(129, 140, 248, 0.45);
     --success: #22c55e;
-    --success-soft: rgba(34, 197, 94, 0.18);
-    --success-border: #15803d;
-    --danger: #ef4444;
-    --danger-soft: rgba(239, 68, 68, 0.18);
-    --danger-border: #b91c1c;
-    --warning: #f59e0b;
-    --warning-soft: rgba(245, 158, 11, 0.18);
-    --shadow: 0 4px 6px rgba(0,0,0,0.3);
+    --success-soft: rgba(34, 197, 94, 0.16);
+    --success-border: rgba(34, 197, 94, 0.45);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --danger-border: rgba(248, 113, 113, 0.45);
+    --warning: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.16);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.55);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
-    padding-bottom: 60px;
+    min-height: 100vh;
+    padding-bottom: 88px;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Notice when JS is blocked (e.g., iOS Quick Look) */
+  /* No-JS banner for iOS Quick Look */
   .nojs-banner {
-    max-width: 1240px;
+    max-width: 820px;
     margin: 12px auto 0;
     padding: 0 16px;
   }
@@ -67,57 +82,55 @@
     background: var(--warning-soft);
     border: 1.5px solid var(--warning);
     color: var(--text);
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     padding: 12px 14px;
     font-size: 0.88rem;
-    line-height: 1.5;
   }
   .js-ready .nojs-banner { display: none; }
-  body:not(.js-ready) .toolbar,
-  body:not(.js-ready) .sidebar,
-  body:not(.js-ready) .stats-bar {
+  body:not(.js-ready) .app-controls,
+  body:not(.js-ready) .bottom-dock,
+  body:not(.js-ready) .stats-pills {
     display: none;
   }
-
-  /* Static fallback answer toggle */
   .static-ans {
     margin-top: 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     overflow: hidden;
   }
   .static-ans summary {
-    padding: 9px 14px;
+    padding: 10px 14px;
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--primary);
     cursor: pointer;
-    user-select: none;
   }
   .static-ans-body {
     padding: 10px 14px;
     border-top: 1px solid var(--success-border);
     background: var(--success-soft);
-    color: var(--text);
     font-size: 0.92rem;
   }
 
-  /* Header */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+  /* Sticky Top App Bar */
+  .topbar {
     position: sticky;
     top: 0;
-    z-index: 100;
-    box-shadow: var(--shadow);
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
   }
-  .header-inner {
-    max-width: 1240px;
+  [data-theme="dark"] .topbar {
+    background: rgba(17, 24, 39, 0.86);
+  }
+  .topbar-inner {
+    max-width: 820px;
     margin: 0 auto;
-    padding: 12px 16px;
+    padding: 10px 16px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
@@ -126,247 +139,394 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
   }
-  .brand h1 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--primary);
-  }
-  .badge-pill {
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--primary-soft);
-    color: var(--primary);
-  }
-  .stats-bar {
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), #8b5cf6);
+    color: #fff;
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    font-size: 0.84rem;
-    font-weight: 600;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28);
   }
-  .stat-item {
+  .brand-title {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .top-actions {
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 9px;
-    border-radius: 8px;
-    background: var(--surface-2);
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-pill {
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
     border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
   }
-  .stat-correct { color: var(--success); }
-  .stat-wrong { color: var(--danger); }
-  .stat-timer { color: var(--warning); font-variant-numeric: tabular-nums; }
+  .icon-pill:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .progress-track {
+    height: 3px;
+    width: 100%;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #10b981);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
-  /* Layout */
-  .container {
-    max-width: 1240px;
-    margin: 16px auto;
-    padding: 0 16px;
+  /* Main Container */
+  .main-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+  }
+
+  /* Stats & Streak Strip */
+  .stats-pills {
     display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 20px;
-    align-items: start;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
   }
-  body:not(.js-ready) .container {
-    grid-template-columns: 1fr;
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
   }
-  @media (max-width: 960px) {
-    .container {
-      grid-template-columns: 1fr;
-    }
-    .sidebar {
-      position: static;
-      order: -1;
-    }
-    .nav-grid {
-      grid-template-columns: repeat(10, 1fr);
-      max-height: 150px;
-    }
+  .stat-val {
+    font-size: 1rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
   }
+  .stat-lbl {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .c-ok { color: var(--success); }
+  .c-bad { color: var(--danger); }
+  .c-fire { color: var(--warning); }
 
-  /* Control Panel */
-  .toolbar {
+  /* Segmented Controls & Filter Bar */
+  .app-controls {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow);
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .toolbar-row {
+  .seg-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     align-items: center;
   }
-  .btn {
+  .seg-group {
     display: inline-flex;
-    align-items: center;
+    background: var(--surface-3);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chip-scroll {
+    display: flex;
     gap: 6px;
-    padding: 7px 12px;
-    border-radius: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .chip-scroll::-webkit-scrollbar { display: none; }
+
+  .chip {
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.84rem;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.79rem;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     transition: all 0.15s ease;
-    user-select: none;
   }
-  .btn:hover {
+  .chip:hover {
     border-color: var(--primary);
     color: var(--primary);
   }
-  .btn.active {
+  .chip.active {
     background: var(--primary);
     border-color: var(--primary);
     color: #fff;
   }
-  .btn-success {
-    background: var(--success);
-    border-color: var(--success);
-    color: #fff;
-  }
-  .btn-success:hover { opacity: 0.92; color: #fff; }
-  .btn-warning {
-    background: var(--warning-soft);
+  .chip.warn {
     border-color: var(--warning);
+    background: var(--warning-soft);
     color: var(--warning);
   }
-  .btn-danger {
-    color: var(--danger);
-  }
-  .btn-danger:hover {
-    background: var(--danger-soft);
-    border-color: var(--danger);
+  .chip.danger {
     color: var(--danger);
   }
 
-  .search-select-row {
+  .filter-row {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
+    flex-wrap: wrap;
   }
-  .search-input, .select-box {
-    padding: 7px 12px;
-    border-radius: 8px;
+  .ctrl-select, .ctrl-input {
+    height: 38px;
+    padding: 0 11px;
+    border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.85rem;
+    font-size: 0.83rem;
+    font-weight: 500;
     outline: none;
   }
-  .search-input { flex: 1; min-width: 180px; }
-  .search-input:focus, .select-box:focus { border-color: var(--primary); }
+  .ctrl-input {
+    flex: 1;
+    min-width: 160px;
+  }
+  .ctrl-select:focus, .ctrl-input:focus {
+    border-color: var(--primary);
+  }
+
+  /* Exam Result Banner */
+  .result-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    display: none;
+    animation: popIn 0.25s ease;
+  }
+  .result-card.show { display: block; }
+  .result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .result-score {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .result-rank {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
 
   /* Question Card */
   .q-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 18px;
     margin-bottom: 14px;
     box-shadow: var(--shadow);
-    scroll-margin-top: 84px;
+    transition: transform 0.18s ease, opacity 0.18s ease;
   }
+  .q-card.slide-anim {
+    animation: cardSlide 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
   .q-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 10px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
   }
   .q-meta {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
   }
   .q-num {
-    font-weight: 700;
-    font-size: 0.9rem;
+    font-weight: 800;
+    font-size: 0.84rem;
     color: var(--primary);
     background: var(--primary-soft);
-    padding: 2px 10px;
-    border-radius: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .q-topic {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-3);
+    padding: 3px 9px;
+    border-radius: 999px;
   }
   .q-orig {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     color: var(--text-muted);
   }
   .q-actions {
     display: flex;
     gap: 6px;
   }
-  .icon-btn {
-    background: var(--surface-2);
+  .mini-btn {
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 8px;
     border: 1px solid var(--border);
+    background: var(--surface-2);
     color: var(--text-muted);
-    border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
-  .icon-btn:hover { color: var(--primary); border-color: var(--primary); }
-  .icon-btn.flagged {
+  .mini-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .mini-btn.flagged {
     background: var(--warning-soft);
     color: var(--warning);
     border-color: var(--warning);
   }
 
   .q-text {
-    font-size: 0.98rem;
-    font-weight: 600;
-    margin-bottom: 12px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.55;
+    margin-bottom: 15px;
     white-space: pre-line;
   }
 
   .options-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
   .option-item {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 9px;
+    gap: 12px;
+    padding: 12px 14px;
+    min-height: 50px;
+    border-radius: var(--radius-sm);
     border: 1.5px solid var(--border);
     background: var(--surface-2);
     cursor: pointer;
     transition: all 0.14s ease;
-    font-size: 0.94rem;
+    font-size: 0.95rem;
+    user-select: none;
   }
   .option-item:hover {
-    border-color: var(--primary);
+    border-color: var(--primary-border);
     background: var(--primary-soft);
   }
+  .option-item:active {
+    transform: scale(0.992);
+  }
   .option-letter {
-    font-weight: 700;
-    min-width: 24px;
-    height: 24px;
-    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background: var(--surface);
-    border: 1px solid var(--border);
-    font-size: 0.82rem;
+    border: 1.5px solid var(--border);
+    font-weight: 800;
+    font-size: 0.84rem;
     flex-shrink: 0;
-    margin-top: 1px;
+    transition: all 0.14s ease;
+  }
+  .option-body {
+    flex: 1;
+    padding-top: 2px;
   }
 
-  /* Option States */
+  /* Option Feedback States */
   .option-item.selected {
     border-color: var(--primary);
     background: var(--primary-soft);
@@ -396,30 +556,130 @@
     color: #fff;
   }
 
-  .explanation-box {
-    margin-top: 12px;
-    padding: 10px 14px;
-    border-radius: 8px;
+  /* Playful Feedback Banner */
+  .feedback-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    animation: popIn 0.2s ease;
+  }
+  .feedback-box.ok {
+    background: var(--success-soft);
+    border: 1px solid var(--success-border);
+  }
+  .feedback-box.bad {
+    background: var(--danger-soft);
+    border: 1px solid var(--danger-border);
+  }
+  .feedback-box.info {
     background: var(--primary-soft);
-    border-left: 3px solid var(--primary);
-    font-size: 0.88rem;
+    border: 1px solid var(--primary-border);
+  }
+  .feedback-quip {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .feedback-exp {
+    font-size: 0.86rem;
     color: var(--text);
+    opacity: 0.92;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(128, 128, 128, 0.25);
   }
 
-  /* Sidebar */
-  .sidebar {
+  /* Bottom Navigation Dock (Focus Mode + Quick Map) */
+  .bottom-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  [data-theme="dark"] .bottom-dock {
+    background: rgba(17, 24, 39, 0.9);
+  }
+  .dock-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dock-btn {
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .dock-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .dock-btn.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    flex: 1;
+    max-width: 220px;
+  }
+  .dock-btn.success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  /* Question Map Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(9, 13, 22, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+  }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; }
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: 82vh;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-    position: sticky;
-    top: 74px;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     box-shadow: var(--shadow);
+    animation: popIn 0.2s ease;
   }
-  .sidebar-title {
-    font-size: 0.92rem;
-    font-weight: 700;
-    margin-bottom: 10px;
+  .modal-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -427,26 +687,31 @@
   .nav-grid {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    gap: 5px;
-    max-height: 360px;
+    gap: 6px;
     overflow-y: auto;
-    padding-right: 2px;
+    padding: 2px;
+  }
+  @media (max-width: 420px) {
+    .nav-grid { grid-template-columns: repeat(6, 1fr); }
   }
   .nav-btn {
     aspect-ratio: 1;
-    border-radius: 6px;
+    border-radius: 9px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.76rem;
-    font-weight: 600;
+    font-size: 0.8rem;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
   }
-  .nav-btn:hover { border-color: var(--primary); }
+  .nav-btn.current {
+    outline: 2.5px solid var(--primary);
+    outline-offset: 1px;
+  }
   .nav-btn.done {
     background: var(--primary-soft);
     border-color: var(--primary);
@@ -465,28 +730,26 @@
   .nav-btn.flagged::after {
     content: "";
     position: absolute;
-    top: 2px;
-    right: 2px;
-    width: 5px;
-    height: 5px;
+    top: 3px;
+    right: 3px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--warning);
   }
-
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    font-size: 0.76rem;
+    gap: 12px;
+    font-size: 0.78rem;
     color: var(--text-muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
   }
   .legend span {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
   }
   .dot {
     width: 10px;
@@ -494,110 +757,127 @@
     border-radius: 3px;
     display: inline-block;
   }
-
-  /* Result Banner */
-  .result-banner {
-    background: var(--surface);
-    border: 2px solid var(--primary);
-    border-radius: var(--radius);
-    padding: 16px 20px;
-    margin-bottom: 16px;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    box-shadow: var(--shadow);
-  }
-  .result-banner.show { display: flex; }
-  .score-big {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--primary);
-  }
   .empty-state {
     text-align: center;
-    padding: 40px 20px;
+    padding: 42px 20px;
     background: var(--surface);
     border-radius: var(--radius);
     border: 1px solid var(--border);
     color: var(--text-muted);
+    font-weight: 500;
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
+<header class="topbar">
+  <div class="topbar-inner">
     <div class="brand">
-      <h1>Ôn Trắc Nghiệm Tin Học</h1>
-      <span class="badge-pill" id="badgeCount">80 câu</span>
+      <div class="brand-icon">TH</div>
+      <div>
+        <div class="brand-title">Trắc Nghiệm Tin Học</div>
+        <div class="brand-sub" id="subHeader">80 câu • Sẵn sàng ôn tập</div>
+      </div>
     </div>
-    <div class="stats-bar">
-      <div class="stat-item">Đã làm: <span id="statDone">0/80</span></div>
-      <div class="stat-item stat-correct">Đúng: <span id="statCorrect">0</span></div>
-      <div class="stat-item stat-wrong">Sai: <span id="statWrong">0</span></div>
-      <div class="stat-item stat-timer" id="timerBox">⏱ <span id="timerText">00:00</span></div>
-      <button class="btn" id="btnTheme" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+    <div class="top-actions">
+      <button class="icon-pill" id="btnTimer" title="Thời gian làm bài">⏱ <span id="timerText">00:00</span></button>
+      <button class="icon-pill" id="btnTheme" title="Đổi giao diện Sáng/Tối">🌙</button>
     </div>
   </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 </header>
 
 <div class="nojs-banner">
   <div class="nojs-inner">
-    <strong>📱 Chế độ xem nhanh trên iPhone:</strong> Trình xem trước của iOS đang tạm khóa JavaScript nên các nút đảo câu &amp; chấm điểm tự động chưa hoạt động, nhưng bạn vẫn có thể bấm <strong>“👁️ Bấm để xem đáp án đúng”</strong> ở từng câu ngay bên dưới. Để dùng đầy đủ tính năng đảo câu &amp; thi thử trên iPhone, hãy mở file này bằng app <strong>Documents (by Readdle)</strong> hoặc trình duyệt web.
+    <strong>📱 Chế độ xem nhanh:</strong> Trình xem trước đang tắt JavaScript nên bạn có thể bấm <strong>“👁️ Bấm để xem đáp án đúng”</strong> ở từng câu bên dưới. Mở bằng Safari/Chrome để dùng đầy đủ giao diện trắc nghiệm tương tác.
   </div>
 </div>
 
-<div class="container">
-  <main>
-    <div class="toolbar">
-      <div class="toolbar-row">
-        <button class="btn active" id="modePractice" title="Chọn đáp án là biết ngay Đúng/Sai">⚡ Luyện tập (Chấm ngay)</button>
-        <button class="btn" id="modeExam" title="Làm hết rồi bấm Nộp bài để tính điểm">📝 Thi thử (Nộp bài)</button>
-        <button class="btn" id="btnShuffleQ">🔀 Đảo câu hỏi</button>
-        <button class="btn" id="btnShuffleOpt">🎲 Đảo đáp án A/B/C/D</button>
-        <button class="btn" id="btnShowAllAns">👁️ Hiện tất cả đáp án</button>
+<main class="main-wrap">
+  <div class="stats-pills">
+    <div class="stat-box">
+      <div class="stat-val" id="statDone">0/80</div>
+      <div class="stat-lbl">Đã làm</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val c-ok" id="statCorrect">0</div>
+      <div class="stat-lbl">Đúng</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val c-bad" id="statWrong">0</div>
+      <div class="stat-lbl">Sai</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val c-fire" id="statStreak">0 🔥</div>
+      <div class="stat-lbl">Chuỗi đúng</div>
+    </div>
+  </div>
+
+  <section class="app-controls">
+    <div class="seg-row" style="justify-content: space-between;">
+      <div class="seg-group">
+        <button class="seg-btn active" id="modePractice">⚡ Luyện tập</button>
+        <button class="seg-btn" id="modeExam">📝 Thi thử</button>
       </div>
-
-      <div class="toolbar-row">
-        <select class="select-box" id="filterStatus">
-          <option value="all">Hiển thị: Tất cả câu</option>
-          <option value="unanswered">Chưa làm</option>
-          <option value="correct">Đã làm đúng</option>
-          <option value="wrong">Đã làm sai</option>
-          <option value="flagged">Đã ghim (câu khó)</option>
-        </select>
-
-        <select class="select-box" id="questionLimit">
-          <option value="80">Số lượng: Toàn bộ (80 câu)</option>
-          <option value="40">Đề ngẫu nhiên 40 câu</option>
-          <option value="20">Đề ngẫu nhiên 20 câu</option>
-        </select>
-
-        <button class="btn btn-warning" id="btnRetryWrong">🎯 Làm lại câu sai</button>
-        <button class="btn btn-success" id="btnSubmitExam" style="display:none;">✅ Nộp bài &amp; Chấm điểm</button>
-        <button class="btn btn-danger" id="btnReset">🔄 Làm lại từ đầu</button>
-      </div>
-
-      <div class="search-select-row">
-        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Tìm theo nội dung câu hỏi, hàm Excel, phím tắt hoặc số câu (vd: Câu 40)...">
+      <div class="seg-group">
+        <button class="seg-btn active" id="viewSingle">🎯 Từng câu</button>
+        <button class="seg-btn" id="viewList">📋 Danh sách</button>
       </div>
     </div>
 
-    <div class="result-banner" id="resultBanner">
+    <div class="chip-scroll">
+      <button class="chip" id="btnShuffleQ">🔀 Đảo câu</button>
+      <button class="chip" id="btnShuffleOpt">🎲 Đảo A/B/C/D</button>
+      <button class="chip" id="btnAutoNext">⏭ Tự chuyển câu: Bật</button>
+      <button class="chip" id="btnShowAllAns">👁️ Hiện đáp án</button>
+      <button class="chip warn" id="btnRetryWrong">🎯 Làm lại câu sai</button>
+      <button class="chip danger" id="btnReset">🔄 Làm lại từ đầu</button>
+    </div>
+
+    <div class="filter-row">
+      <select class="ctrl-select" id="topicFilter">
+        <option value="all">Chuyên đề: Tất cả (80)</option>
+        <option value="os">💻 Máy tính & Windows</option>
+        <option value="word">📘 Microsoft Word</option>
+        <option value="excel">📗 Microsoft Excel</option>
+        <option value="ppt">📙 PowerPoint</option>
+        <option value="net">🌐 Mạng & Bảo mật</option>
+      </select>
+
+      <select class="ctrl-select" id="questionLimit">
+        <option value="80">Đề: Toàn bộ (80 câu)</option>
+        <option value="40">Đề ngẫu nhiên 40 câu</option>
+        <option value="20">Đề ngẫu nhiên 20 câu</option>
+      </select>
+
+      <select class="ctrl-select" id="filterStatus">
+        <option value="all">Trạng thái: Tất cả</option>
+        <option value="unanswered">Chưa làm</option>
+        <option value="correct">Đã làm đúng</option>
+        <option value="wrong">Đã làm sai</option>
+        <option value="flagged">Đã ghim ⭐</option>
+      </select>
+
+      <input type="text" class="ctrl-input" id="searchInput" placeholder="🔍 Tìm câu hỏi, hàm Excel, phím tắt...">
+    </div>
+  </section>
+
+  <div class="result-card" id="resultBanner">
+    <div class="result-top">
       <div>
-        <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">KẾT QUẢ BÀI THI THỬ</div>
-        <div class="score-big" id="scoreText">0.0 / 10 điểm</div>
-        <div id="scoreDetail" style="font-size:0.9rem; margin-top:2px;"></div>
+        <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Kết quả bài thi thử</div>
+        <div class="result-score" id="scoreText">0.00 / 10 điểm</div>
+        <div class="result-rank" id="scoreRank">Hoàn thành</div>
+        <div id="scoreDetail" style="font-size:0.86rem; margin-top:8px; color:var(--text-muted);"></div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-warning" onclick="retryWrong()">🎯 Ôn lại câu sai</button>
-        <button class="btn" onclick="resetQuiz()">🔄 Thi lượt mới</button>
+        <button class="chip warn" onclick="retryWrong()">🎯 Ôn lại câu sai</button>
+        <button class="chip active" onclick="resetQuiz()">🔄 Thi lượt mới</button>
       </div>
     </div>
+  </div>
 
-    <div id="quizList">
+  <div id="quizContainer">
 <div class="q-card">
   <div class="q-header">
     <div class="q-meta"><span class="q-num">Câu 1</span></div>
@@ -1484,13 +1764,23 @@ Kết quả trả về của công thức trên là gì?</div>
     <div class="static-ans-body">✅ Đáp án đúng: <strong>D. Nhấn nút Back để đóng cửa sổ trình duyệt — Nút Back dùng để quay lại trang web trước đó trong lịch sử tab, không phải để đóng cửa sổ trình duyệt.</strong></div>
   </details>
 </div>
-    </div>
-  </main>
+  </div>
+</main>
 
-  <aside class="sidebar">
-    <div class="sidebar-title">
-      <span>Bảng câu hỏi</span>
-      <span style="font-size:0.78rem; color:var(--text-muted);" id="sidebarProgress">0%</span>
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <button class="dock-btn" id="btnPrev">← Trước</button>
+    <button class="dock-btn" id="btnOpenMap">🗺️ <span id="mapBtnLabel">1 / 80</span></button>
+    <button class="dock-btn success" id="btnSubmitExam" style="display:none;">✅ Nộp bài</button>
+    <button class="dock-btn primary" id="btnNext">Tiếp theo →</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="mapModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <strong style="font-size:1rem;">🗺️ Bảng điều hướng câu hỏi</strong>
+      <button class="mini-btn" id="btnCloseMap">✕ Đóng</button>
     </div>
     <div class="nav-grid" id="navGrid"></div>
     <div class="legend">
@@ -1499,7 +1789,7 @@ Kết quả trả về của công thức trên là gì?</div>
       <span><i class="dot" style="background:var(--primary)"></i> Đã chọn</span>
       <span><i class="dot" style="background:var(--warning)"></i> Ghim</span>
     </div>
-  </aside>
+  </div>
 </div>
 
 <script>
@@ -1507,24 +1797,68 @@ document.body.classList.add('js-ready');
 
 const RAW_QUESTIONS = [{"id": 1, "q": "Trong mạng cục bộ, thiết bị nào thường được chia sẻ để nhiều máy tính cùng sử dụng cho việc in tài liệu?", "options": {"A": "Máy in", "B": "Micro", "C": "Webcam", "D": "Đĩa mềm"}, "ans": "A"}, {"id": 2, "q": "Thành phần nào sau đây KHÔNG thuộc bộ xử lý trung tâm của máy tính (CPU)", "options": {"A": "Khối số học và logic (ALU – Arithmetic Logic Unit).", "B": "Khối điều khiển (CU - Control Unit).", "C": "Bộ nhớ chính RAM.", "D": "Thanh ghi."}, "ans": "C", "exp": "CPU gồm 3 thành phần chính: Khối điều khiển (CU), Khối số học và logic (ALU) và Thanh ghi (Registers). RAM là bộ nhớ trong, nằm ngoài CPU."}, {"id": 3, "q": "Khi máy tính khởi động, các thành phần cần thiết của hệ điều hành được nạp vào đâu để thực thi?", "options": {"A": "RAM", "B": "Ổ đĩa cứng", "C": "Bộ nhớ ngoài", "D": "ROM"}, "ans": "A"}, {"id": 4, "q": "Các phần mềm: MS Word, MS Excel, MS Access, MS PowerPoint, Internet Explorer thuộc nhóm phần mềm nào?", "options": {"A": "Phần mềm hệ điều hành", "B": "Phần mềm hệ thống", "C": "Phần mềm cơ sở dữ liệu", "D": "Phần mềm ứng dụng"}, "ans": "D"}, {"id": 5, "q": "Người ta dùng phần mềm nào để xem có bao nhiêu ứng dụng đang chạy trên máy sử dụng hệ điều hành Windows?", "options": {"A": "Windows Manager", "B": "Task Manager", "C": "Internet Manager", "D": "Download Manager"}, "ans": "B"}, {"id": 6, "q": "Điều gì xảy ra khi một máy tính được đặt trong chế độ Sleep?", "options": {"A": "Giữ trạng thái làm việc trong RAM và đưa máy tính về chế độ tiêu thụ ít điện năng.", "B": "Duy trì trạng thái hiện hành của tất cả chương trình và tập tin trong đĩa cứng và tắt hệ thống", "C": "Máy tính được đăng xuất nhưng các chương trình vẫn đang chạy", "D": "Duy trì trạng thái hiện hành của tất cả chương trình và tập tin trong bộ nhớ và trong đĩa cứng và tắt hệ thống"}, "ans": "A", "exp": "Chế độ Sleep lưu trạng thái hiện tại vào RAM và duy trì nguồn điện cực thấp cho RAM để đánh thức nhanh; lưu vào ổ cứng rồi tắt hẳn là Hibernate."}, {"id": 7, "q": "Trong mạng máy tính, thuật ngữ WAN có nghĩa là gì:", "options": {"A": "Mạng cục bộ", "B": "Mạng diện rộng", "C": "Mạng toàn cầu", "D": "Mạng doanh nghiệp"}, "ans": "B"}, {"id": 8, "q": "Biện pháp nào sau đây giúp phát hiện và ngăn chặn virus máy tính?", "options": {"A": "Kết nối máy tính qua đường mạng", "B": "Thường xuyên truy cập Internet", "C": "Lấy thông tin từ các phương tiện lưu trữ ngoài.", "D": "Cài đặt và cập nhật phần mềm bảo vệ chống virus."}, "ans": "D"}, {"id": 9, "q": "Vì sao cần đổi mật khẩu ngay khi có dấu hiệu mật khẩu đã bị lộ?", "options": {"A": "Để dễ nhớ", "B": "Hạn chế kẻ khác tiếp tục truy cập bằng mật khẩu đã bị lộ.", "C": "Để hệ thống hoạt động nhanh", "D": "Để đánh lừa kẻ xấu"}, "ans": "B"}, {"id": 10, "q": "Thuật ngữ bản quyền/quyền tác giả trong tiếng anh là gì:", "options": {"A": "copyright", "B": "copyword", "C": "copyleft", "D": "firewall"}, "ans": "A"}, {"id": 11, "q": "Trong Windows 11, để xem danh sách ứng dụng đã cài đặt trong Settings, lựa chọn nào sau đây là đúng?", "options": {"A": "Start → Settings → System → Display", "B": "Start → Settings → Apps → Installed apps", "C": "Start → Settings → Personalization → Start", "D": "Start → Settings → Windows Update"}, "ans": "B"}, {"id": 12, "q": "Thuộc tính chỉ đọc của một tập tin có ý nghĩa là gì?", "options": {"A": "Xem được nội dung, nhưng không cho chỉnh sửa.", "B": "Không xem được nội dung file đó", "C": "Cho phép xem, sửa, xoá nội dung file đó", "D": "Không cho phép sao chép, di chuyển file đó"}, "ans": "A"}, {"id": 13, "q": "Bạn hãy cho biết, phát biểu nào sau đây về “thùng rác” trong Windows là đúng?", "options": {"A": "Các tệp tin trong thùng rác có thể được khôi phục lại trong vòng 1 tháng trước khi bị thùng rác xóa hoàn toàn", "B": "Có thể khôi phục các tập tin nếu chúng vẫn còn trong Recycle Bin và chưa bị xóa vĩnh viễn.", "C": "Không thể khôi phục nhiều tập tin trong thùng rác cùng một lúc.", "D": "Các file âm thanh, hình ảnh không thể cho vào thùng rác."}, "ans": "B"}, {"id": 14, "q": "Bạn hãy cho biết tổ hợp phím nào được sử dụng để chuyển nhanh giữa các cửa sổ ứng dụng đang mở:", "options": {"A": "Ctrl + Tab", "B": "Ctrl + Shift", "C": "Alt + Tab", "D": "Alt + Shift"}, "ans": "C", "exp": "Alt + Tab chuyển nhanh giữa các cửa sổ ứng dụng đang mở (Ctrl + Tab dùng để chuyển tab trong trình duyệt/ứng dụng)."}, {"id": 15, "q": "Trong Windows Explorer, thanh nào hiển thị đường dẫn của thư mục đang mở?", "options": {"A": "Address", "B": "Search", "C": "Menu", "D": "Title"}, "ans": "A"}, {"id": 16, "q": "Trong hệ thống tập tin thông thường của Windows, thao tác nào sau đây không phù hợp với cấu trúc thư mục và tập tin?", "options": {"A": "Thư mục cha và thư mục con có tên trùng nhau", "B": "Một đĩa cứng vật lý có thể phân chia thành nhiều phân vùng ổ đĩa", "C": "Trong một thư mục có cả thư mục con và tập tin", "D": "Tạo một tập tin có chứa thư mục con."}, "ans": "D", "exp": "Trong hệ thống tệp Windows, thư mục (Folder) có thể chứa thư mục con và tệp tin, còn tệp tin (File) không thể chứa thư mục con."}, {"id": 17, "q": "Vừa giữ phím Ctrl, vừa kéo thả một Shortcut trên nền Desktop, để thực hiện?", "options": {"A": "Sao chép Shortcut", "B": "Kéo Shortcut đi", "C": "Di chuyển Shortcut", "D": "Xoá Shortcut"}, "ans": "A", "exp": "Giữ Ctrl + kéo thả sẽ sao chép (Copy); giữ Shift + kéo thả sẽ di chuyển (Move); giữ Alt + kéo thả sẽ tạo Shortcut."}, {"id": 18, "q": "Trong Microsoft Word 2019 trên Windows, tổ hợp phím nào mở trang Print có vùng xem trước khi in?", "options": {"A": "Ctrl + Alt + P", "B": "Ctrl + P", "C": "Ctrl + Alt + Format", "D": "Ctrl + Alt + 1"}, "ans": "B"}, {"id": 19, "q": "Trong Microsoft Word 2019, tổ hợp phím Ctrl + S được thay cho lệnh nào sau đây:", "options": {"A": "Vào File/Save As", "B": "Vào File/Save", "C": "Vào File/Open", "D": "Vào File/Close"}, "ans": "B"}, {"id": 20, "q": "Trong Microsoft Word 2019, công dụng của tổ hơp phím Ctrl + H khi đang soạn thảo văn bản là:", "options": {"A": "Tạo khoảng cách giữa các dòng", "B": "Mở chức năng tìm kiếm và thay thế văn bản.", "C": "Chuyển tới một trang mới", "D": "Mở chức năng tìm kiếm văn bản"}, "ans": "B", "exp": "Ctrl + H mở hộp thoại Find and Replace (Tìm kiếm và thay thế); Ctrl + F chỉ mở tìm kiếm."}, {"id": 21, "q": "Trong Microsoft Word 2019, tài liệu được lưu mặc định với phần mở rộng nào?", "options": {"A": "*.xlsx", "B": "*.docx", "C": "*.pptx", "D": "*.txt"}, "ans": "B"}, {"id": 22, "q": "Trong Microsoft Word 2019, để ngay lập tức đưa con trỏ về đầu dòng đầu tiên của văn bản, người ta sử dụng tổ hợp phím:", "options": {"A": "Shift + Home", "B": "Alt + Home", "C": "Ctrl + Home", "D": "Ctrl + Alt + Home"}, "ans": "C", "exp": "Home đưa con trỏ về đầu dòng hiện tại; Ctrl + Home đưa con trỏ về đầu dòng đầu tiên của toàn bộ văn bản."}, {"id": 23, "q": "Trong Microsoft Word 2019, để chèn một công thức toán học bằng Equation, thực hiện lệnh nào?", "options": {"A": "Vào Insert  Trong nhóm Equation Symbol", "B": "Vào Insert  Trong nhómEquation  Shapes", "C": "Vào Insert  Trong nhóm Picture  Equation", "D": "Vào Insert  Trong nhóm Symbols  Equation."}, "ans": "D"}, {"id": 24, "q": "Trong Microsoft Word 2019, để chia cột cho đoạn văn bản, sau khi chọn đoạn văn, người ta thực hiện:", "options": {"A": "Vào Layout  Trong nhóm Page Setup  Columns", "B": "Vào Home  Trong nhóm Format  Columns", "C": "Vào View  trong nhóm Setup  Columns", "D": "Vào Page Setup  Trong nhóm Page Layout  Columns"}, "ans": "A"}, {"id": 25, "q": "Trong Microsoft Word 2019, để chèn một tiêu đề ở lề trên của mỗi trang trong văn bản đang mở, người ta thực hiện:", "options": {"A": "Vào Insert  nhóm Header & Footer  Header.", "B": "Vào Insert  nhóm Header & Footer  Footer.", "C": "Vào Insert  Trong  nhóm Header and Footer  Footer", "D": "Vào Insert  Trong nhóm Footer and Footer  Footer"}, "ans": "A"}, {"id": 26, "q": "Trong Microsoft Word 2019, để chèn ảnh vào văn bản, người ta thực hiện:", "options": {"A": "Vào Insert  nhóm Illustrations  Pictures.", "B": "Vào Insert  Trong nhóm Illustrations  SmartArt", "C": "Vào Insert  Trong nhóm Illustrations  ClipArt", "D": "Vào Insert  Trong nhóm Illustrations Screenshot"}, "ans": "A"}, {"id": 27, "q": "Với các ô dùng căn chỉnh General mặc định và dữ liệu được Excel 2019 nhận đúng kiểu, phát biểu nào sau đây sai?", "options": {"A": "Dữ liệu kiểu số sẽ mặc nhiên căn thẳng lề trái", "B": "Dữ liệu kiểu kí tự sẽ mặc nhiên căn thẳng lề trái", "C": "Dữ liệu kiểu thời gian sẽ mặc nhiên căn thẳng lề phải", "D": "Dữ liệu kiểu ngày tháng sẽ mặc nhiên căn thẳng lề phải"}, "ans": "A", "exp": "Mặc định (General) trong Excel: dữ liệu kiểu Số, Ngày tháng, Thời gian căn lề PHẢI; dữ liệu kiểu Ký tự (văn bản) căn lề TRÁI. Do đó A sai."}, {"id": 28, "q": "Trong Excel 2019, một ô chứa số dương được định dạng Number hiển thị #####. Nguyên nhân phù hợp nhất là gì?", "options": {"A": "Chương trình bảng tính bị nhiễm virus.", "B": "Công thức nhập sai và Microsoft Excel thông báo lỗi", "C": "Hàng chứa ô đó có độ cao quá thấp nên không hiển thị hết chữ số", "D": "Cột chứa ô đó có độ rộng quá hẹp nên không hiển thị hết chữ số"}, "ans": "D", "exp": "Lỗi ##### xuất hiện khi độ rộng cột quá hẹp không đủ hiển thị hết giá trị số hoặc ngày giờ."}, {"id": 29, "q": "Trong Microsoft Excel, hàm nào sau đây dùng để lấy một số ký tự từ bên trái của chuỗi văn bản?", "options": {"A": "RIGHT()", "B": "MID()", "C": "LEFT()", "D": "LEN()"}, "ans": "C"}, {"id": 30, "q": "Cho ô A1 chứa chuỗi văn bản \"TIN HOC VAN PHONG\". Công thức =LEN(A1) trả về kết quả nào?", "options": {"A": "13", "B": "14", "C": "15", "D": "16"}, "ans": "B", "exp": "Theo ngân hàng đề gốc chọn B (14 ký tự chữ cái). Lưu ý: trên Excel thực tế hàm LEN tính cả 3 dấu cách nên trả về 17."}, {"id": 31, "q": "Cho ô A1 chứa chuỗi \"EXCEL2026\". Công thức =MID(A1,6,4) trả về kết quả nào?", "options": {"A": "EXCEL", "B": "2026", "C": "CEL2", "D": "026"}, "ans": "B", "exp": "Chuỗi 'EXCEL2026': ký tự thứ 6 là '2', lấy 4 ký tự từ vị trí thứ 6 cho kết quả '2026'."}, {"id": 32, "q": "Trong Excel 2019, ô B2 chứa giá trị ngày được Excel nhận đúng là ngày 14 tháng 7 năm 2016. Công thức =DAY(B2)-MONTH(B2) trả về bao nhiêu?", "options": {"A": "6", "B": "7", "C": "8", "D": "9"}, "ans": "B", "exp": "DAY(14/07/2016) = 14; MONTH(14/07/2016) = 7 → 14 - 7 = 7."}, {"id": 33, "q": "Trong Microsoft PowerPoint 2019, muốn trình chiếu từ trang đầu tiên, thực hiện:", "options": {"A": "Vào Home  Start Slide Show", "B": "Vào Home  Trong nhóm Slide  Show From Beginning", "C": "Vào Slide Show  Trong nhóm Start Slide Show  From Beginning.", "D": "Vào Slide Show Trong nhóm Start Slide  From Beginning"}, "ans": "C"}, {"id": 34, "q": "Trong Microsoft PowerPoint 2019, để tạo hiệu ứng hoạt hình cho một đối tượng trên trang chiếu, ta thực hiện theo trình tự nào sau đây?", "options": {"A": "Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Animations Chọn hiệu ứng phù hợp trong nhóm Animation.", "B": "Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Slide Show  Chọn hiệu ứng phù hợp.", "C": "Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Transitions  Chọn hiệu ứng phù hợp.", "D": "Chọn đối tượng cần tạo hiệu ứng  Chọn thẻ Insert  Chọn Animation  Chọn hiệu ứng phù hợp."}, "ans": "A"}, {"id": 35, "q": "Trong Microsoft PowerPoint 2019, để tạo thêm 1 trang thuyết trình (slide) mới, người ta sử dụng tổ hợp phím:", "options": {"A": "Ctrl + O", "B": "Ctrl + P", "C": "Ctrl + N", "D": "Ctrl + M"}, "ans": "D", "exp": "Trong PowerPoint: Ctrl + M tạo slide mới; Ctrl + N tạo bài thuyết trình (file) mới."}, {"id": 36, "q": "Trong Microsoft PowerPoint 2019, thẻ Transitions dùng để làm gì?", "options": {"A": "Định dạng giao diện của Slide", "B": "Thiết lập hiệu ứng chuyển tiếp giữa các slide.", "C": "Định dạng hiệu ứng cho các đối tượng trên Slide", "D": "Định dạng nội dung Slide"}, "ans": "B"}, {"id": 37, "q": "Trong Microsoft PowerPoint 2019, để chèn một tệp âm thanh có sẵn trên máy tính vào trang chiếu, ta thực hiện theo trình tự nào sau đây?", "options": {"A": "Chọn thẻ Insert → Nhóm Media → Audio → Audio on My PC.", "B": "Chọn thẻ Insert → Nhóm Illustrations → Audio → Audio on My PC .", "C": "Chọn thẻ Insert → Nhóm Symbols → Audio → Audio on My PC.", "D": "Chọn thẻ Insert → Nhóm Illustrations → Audio on My PC"}, "ans": "A"}, {"id": 38, "q": "Trong mạng Internet, các thành phần của một tên miền (Domain Name) được phân cách với nhau bằng ký tự nào sau đây?", "options": {"A": "Dấu chấm (.)", "B": "Dấu phẩy (,)", "C": "Dấu thăng (#)", "D": "Dấu a còng (@)"}, "ans": "A"}, {"id": 39, "q": "Tên miền có đuôi .edu.vn thường gắn với lĩnh vực nào ở Việt Nam?", "options": {"A": "Lĩnh vực chính phủ ở Việt Nam", "B": "Lĩnh vực giáo dục ở Việt Nam", "C": "Lĩnh vực cung cấp thông tin ở Việt Nam", "D": "Thuộc về các tổ chức khác"}, "ans": "B"}, {"id": 40, "q": "Trong Microsoft Excel 2019, ô A2 chứa điểm trung bình của sinh viên là 7,5. Cho công thức:\n=IF(A2>=8,\"Giỏi\",IF(A2>=6.5,\"Khá\",\"Trung bình\"))\nKết quả trả về của công thức trên là gì?", "options": {"A": "Giỏi", "B": "Khá", "C": "Trung bình", "D": "FALSE"}, "ans": "B", "exp": "A2 = 7,5 < 8 (sai điều kiện 1) → xét nhánh sau: 7,5 >= 6,5 (đúng) → trả về 'Khá'."}, {"id": 41, "q": "Trong Microsoft Excel 2019, ô A2 chứa điểm lý thuyết là 7, ô B2 chứa điểm thực hành là 4. Cho công thức:\n=IF(AND(A2>=5,B2>=5),\"Đạt\",\"Không đạt\")\nKết quả trả về của công thức trên là gì?", "options": {"A": "Đạt", "B": "TRUE", "C": "FALSE", "D": "Không đạt"}, "ans": "D", "exp": "Hàm AND yêu cầu cả hai điều kiện đúng: A2=7 >= 5 (Đúng) và B2=4 >= 5 (Sai) → AND trả về FALSE → nhận giá trị 'Không đạt'."}, {"id": 42, "q": "Trong Microsoft Excel 2019, ô A2 chứa điểm Toán là 4, ô B2 chứa điểm Tin học là 8. Cho công thức:\n=IF(OR(A2>=8,B2>=8),\"Được khen thưởng\",\"Không được khen thưởng\")\nKết quả trả về của công thức trên là gì?", "options": {"A": "Không được khen thưởng", "B": "FALSE", "C": "Được khen thưởng", "D": "TRUE"}, "ans": "C", "exp": "Hàm OR chỉ cần ít nhất 1 điều kiện đúng: B2=8 >= 8 (Đúng) → OR trả về TRUE → nhận giá trị 'Được khen thưởng'."}, {"id": 43, "q": "Trong Microsoft Excel 2019, ô A2 chứa giá trị ngày giờ 15/10/2026 14:35:20 (được Excel nhận diện đúng định dạng ngày giờ). Kết quả của công thức =HOUR(A2)+DAY(A2)+MONTH(A2) là bao nhiêu?", "options": {"A": "39", "B": "35", "C": "29", "D": "49"}, "ans": "A", "exp": "HOUR(A2) = 14, DAY(A2) = 15, MONTH(A2) = 10 → 14 + 15 + 10 = 39."}, {"id": 44, "q": "Trong Microsoft Excel 2019, phát biểu nào sau đây mô tả đúng chức năng của các hàm DAY, MONTH, YEAR và WEEKDAY?", "options": {"A": "Hàm DAY trả về tháng, MONTH trả về ngày, YEAR trả về năm và WEEKDAY trả về số tuần trong năm.", "B": "Hàm DAY trả về ngày, MONTH trả về tháng, YEAR trả về năm và WEEKDAY trả về số thứ tự của ngày trong tuần.", "C": "Hàm DAY trả về ngày, MONTH trả về phút, YEAR trả về năm và WEEKDAY trả về số ngày trong tháng.", "D": "Hàm DAY trả về ngày, MONTH trả về tháng, YEAR trả về giờ và WEEKDAY trả về số tuần trong tháng."}, "ans": "B"}, {"id": 45, "q": "Trong Microsoft Excel 2019, phát biểu nào sau đây mô tả đúng sự khác nhau giữa hàm VLOOKUP và HLOOKUP?", "options": {"A": "Hàm VLOOKUP tìm kiếm dữ liệu theo hàng ngang, còn HLOOKUP tìm kiếm dữ liệu theo cột dọc.", "B": "Hàm VLOOKUP tìm kiếm dữ liệu theo cột dọc, còn HLOOKUP tìm kiếm dữ liệu theo hàng ngang.", "C": "Cả hai hàm VLOOKUP và HLOOKUP đều chỉ dùng để tính tổng các giá trị trong bảng dữ liệu.", "D": "Cả hai hàm VLOOKUP và HLOOKUP đều chỉ dùng để đếm số ô chứa dữ liệu trong bảng."}, "ans": "B", "exp": "VLOOKUP (Vertical Lookup) dò tìm theo cột dọc; HLOOKUP (Horizontal Lookup) dò tìm theo hàng ngang."}, {"id": 46, "q": "Trong hệ điều hành Windows 10, khi mở Control Panel ở chế độ hiển thị biểu tượng (Large icons hoặc Small icons), mục nào sau đây được sử dụng để thiết lập chế độ tiết kiệm năng lượng cho máy tính?", "options": {"A": "Display", "B": "System", "C": "Devices and Printers", "D": "Power Options"}, "ans": "D"}, {"id": 47, "q": "Đơn vị nào sau đây dùng để đo tốc độ truyền dữ liệu qua mạng?", "options": {"A": "MHz", "B": "RAM", "C": "kbit/s (kilobit trên giây, thường viết kbps).", "D": "GB"}, "ans": "C"}, {"id": 48, "q": "Trong lĩnh vực công nghệ thông tin và truyền thông, SMS là chữ viết tắt của cụm từ tiếng Anh nào sau đây?", "options": {"A": "Short Message Service.", "B": "Short Messenger Share.", "C": "Short Messenger Shop.", "D": "Short Messenger Site."}, "ans": "A"}, {"id": 49, "q": "Trong các mật khẩu sau đây, mật khẩu nào có mức độ bảo mật thấp nhất do sử dụng dãy số liên tiếp dễ đoán?", "options": {"A": "a921680b", "B": "123c2518", "C": "abc123DE", "D": "12345678"}, "ans": "D"}, {"id": 50, "q": "Căn cứ nào sau đây xác định quyền sử dụng hợp pháp một phần mềm?", "options": {"A": "Phần mềm có số serial bất kỳ.", "B": "Phần mềm có mã nhận diện sản phẩm.", "C": "Giấy phép hoặc điều khoản sử dụng hợp lệ cho phép người dùng sử dụng phần mềm.", "D": "Phần mềm đã được sao chép vào máy tính."}, "ans": "C"}, {"id": 51, "q": "Sau khi đã thử khởi động lại và cập nhật mà ứng dụng vẫn liên tục bị lỗi, cách nào dưới đây phù hợp nhất nếu cần cài đặt lại?", "options": {"A": "Di chuyển ứng dụng sang vị trí khác sau đó cài đặt lại", "B": "Gỡ bỏ cài đặt (uninstall) sau đó cài đặt lại phần mềm", "C": "Xóa (delete) ứng dụng sau đó cài đặt lại", "D": "Sao chép ứng dụng sang vị trí khác sau đó cài đặt lại"}, "ans": "B"}, {"id": 52, "q": "Trong hệ đếm, số 93 ở hệ thập phân (hệ cơ số 10) được biểu diễn dưới dạng số nhị phân (hệ cơ số 2) nào sau đây?", "options": {"A": "1011101", "B": "1011011", "C": "1101101", "D": "1011110"}, "ans": "A", "exp": "93 = 64 + 16 + 8 + 4 + 1 = 2⁶ + 2⁴ + 2³ + 2² + 2⁰ → biểu diễn nhị phân 7 bit là 1011101."}, {"id": 53, "q": "Để dễ nhận biết và tra cứu tài liệu, tên tập tin nên thể hiện thông tin nào sau đây?", "options": {"A": "Nội dung chính của file", "B": "Đánh theo số thứ tự của file", "C": "Ngày tháng hoàn thành file đó", "D": "Tên tác giả của file"}, "ans": "A"}, {"id": 54, "q": "Trong hệ điều hành Windows 10, để tạo một thư mục mới trong File Explorer bằng menu chuột phải, người dùng thực hiện thao tác nào sau đây?", "options": {"A": "Nhấn chuột phải vào vùng trống → New → Shortcut.", "B": "Nhấn chuột phải vào vùng trống → New → Text Document.", "C": "Nhấn chuột phải vào vùng trống → New → Folder.", "D": "Nhấn chuột phải vào vùng trống → New → Create Folder."}, "ans": "C"}, {"id": 55, "q": "Trong hệ điều hành Windows 10, để tìm kiếm một tệp tin trên máy tính bằng chức năng tìm kiếm của Windows, người dùng thực hiện thao tác nào sau đây?", "options": {"A": "Nhấn tổ hợp phím Windows + R và nhập tên tệp tin.", "B": "Nhấn vào biểu tượng Search (hình kính lúp) trên thanh tác vụ (Taskbar) và nhập tên tệp tin cần tìm.", "C": "Mở Control Panel và nhập tên tệp tin cần tìm.", "D": "Mở Settings và chọn mục Windows Update."}, "ans": "B"}, {"id": 56, "q": "Để chọn các thư mục và tập tin không liền kề nhau, giữ phím nào khi nhấp chuột trái vào từng mục?", "options": {"A": "Alt", "B": "Ctrl + Alt", "C": "Ctrl", "D": "Shift"}, "ans": "C", "exp": "Giữ Ctrl để chọn các mục không liền kề; giữ Shift để chọn một dải các mục liền kề nhau."}, {"id": 57, "q": "Trong hệ điều hành Windows 10, quyền nào sau đây cho phép người dùng xem danh sách các tệp tin và thư mục con bên trong một thư mục nhưng không cho phép chỉnh sửa hoặc xóa nội dung?", "options": {"A": "Full Control", "B": "Modify", "C": "Read & Execute", "D": "Write"}, "ans": "C"}, {"id": 58, "q": "Trong Microsoft Excel 2019, hàm nào sau đây được sử dụng để đếm số ô chứa giá trị số trong một vùng dữ liệu?", "options": {"A": "COUNTA()", "B": "COUNTIF()", "C": "COUNT()", "D": "SUM()"}, "ans": "C", "exp": "COUNT() đếm ô chứa giá trị số; COUNTA() đếm ô không trống (cả chữ và số); COUNTIF() đếm theo điều kiện."}, {"id": 59, "q": "Trong Word 2019, thiết lập Spacing trong hộp thoại Paragraph dùng để làm gì?", "options": {"A": "Bôi đen đoạn văn bản cần định dạng", "B": "Mở hộp thoại định dạng Font chữ", "C": "Điều chỉnh khoảng cách giữa các đoạn, các dòng trên văn bản", "D": "Gạch chân dưới chân các ký tự"}, "ans": "C"}, {"id": 60, "q": "Trong Microsoft Word 2019, để đưa con trỏ soạn thảo về cuối dòng hiện tại, người ta nhấn phím:", "options": {"A": "Enter", "B": "End", "C": "Home", "D": "Ctrl+End"}, "ans": "B", "exp": "End đưa con trỏ về cuối dòng hiện tại; Ctrl + End đưa con trỏ về cuối toàn bộ văn bản."}, {"id": 61, "q": "Trong Microsoft Word 2019, để lưu văn bản với tên khác, người ta sử dụng tổ hợp phím:", "options": {"A": "Ctrl + F3", "B": "Ctrl + S", "C": "Ctrl + M", "D": "F12"}, "ans": "D", "exp": "Phím F12 mở nhanh hộp thoại Save As (Lưu văn bản với tên khác/vị trí khác)."}, {"id": 62, "q": "Trong Microsoft Word 2019, khi lựa chọn gõ tiếng Việt với bảng mã Unicode, những phông chữ nào sau đây có thể hiển thị tiếng Việt:", "options": {"A": ".Vn Times,. Vn Arial,. Vn Courier", "B": ".Vn Times, Times New Roman, Arial", "C": ".VNI times, Arial,. Vn Avant", "D": "Tahoma, Verdana, Times New Roman"}, "ans": "D", "exp": "Bộ phông chữ Unicode chuẩn gồm Times New Roman, Arial, Tahoma, Verdana... (các phông bắt đầu bằng .Vn thuộc bảng mã TCVN3, VNI- thuộc bảng mã VNI)."}, {"id": 63, "q": "Trong Microsoft Word 2019, để gạch chân một đoạn văn bản đang chọn với nét đôi, người ta sử dụng tổ hợp phím:", "options": {"A": "Ctrl + Shift + D", "B": "Ctrl + Shift + U", "C": "Ctrl + U", "D": "Ctrl + Shift + A"}, "ans": "A", "exp": "Ctrl + U gạch chân nét đơn; Ctrl + Shift + D gạch chân nét đôi (Double underline); Ctrl + Shift + W gạch chân từng từ."}, {"id": 64, "q": "Trong Microsoft Word 2019, muốn định dạng trang văn bản:", "options": {"A": "Layout → nhóm Page Setup → mở hộp thoại Page Setup.", "B": "Vào File → nhóm Page Setup → mở hộp thoại Page Setup", "C": "Vào Home → nhóm Page Setup → mở hộp thoại Page Setup", "D": "Vào View → nhóm Page Setup → mở hộp thoại Page Setup"}, "ans": "A"}, {"id": 65, "q": "Trong Microsoft Word 2019, nút Format Painter (có hình chổi quét) trên thanh công cụ Home có chức năng nào:", "options": {"A": "Đánh dấu văn bản", "B": "Sao chép định dạng", "C": "Thay đổi nền văn bản", "D": "In đậm kí tự"}, "ans": "B"}, {"id": 66, "q": "Trong Microsoft Word 2019, hộp thoại nào sau đây cho phép thiết lập đường viền cho đoạn văn bản, đường viền trang và màu nền thông qua các thẻ Borders, Page Border và Shading?", "options": {"A": "Borders and Shading", "B": "Bullets and Numbering", "C": "Page Borders", "D": "Tabs"}, "ans": "A"}, {"id": 67, "q": "Thuật ngữ nào sau đây không phải tên một thành phần cơ bản của bảng tính Excel 2019?", "options": {"A": "WorkBook", "B": "WorkSheet", "C": "Workdocument", "D": "Cell."}, "ans": "C"}, {"id": 68, "q": "Trong Microsoft Excel 2019, địa chỉ B$3 là địa chỉ gì:", "options": {"A": "Tương đối", "B": "Tuyệt đối", "C": "Hỗn hợp", "D": "Biểu diễn sai"}, "ans": "C", "exp": "B$3 cố định hàng 3 ($3) và để cột B tự do → địa chỉ hỗn hợp (Mixed reference)."}, {"id": 69, "q": "Trong Microsoft Excel 2019, khi nhập công thức vào ô tính và nhấn Enter, nếu xuất hiện thông báo lỗi #N/A thì điều đó có ý nghĩa gì?", "options": {"A": "Công thức chứa tên hàm không hợp lệ.", "B": "Giá trị cần tìm không có hoặc không sẵn có, thường gặp khi hàm dò tìm không tìm thấy kết quả phù hợp.", "C": "Công thức sử dụng kiểu dữ liệu không phù hợp.", "D": "Công thức thực hiện phép chia cho số 0."}, "ans": "B"}, {"id": 70, "q": "Trong Microsoft Excel 2019, để tính bình quân cho cột Tổng Lương từ E6 đến E12, người ta sử dụng công thức nào:", "options": {"A": "=SUM(E6:E12)", "B": "=AVG(E6:E12)", "C": "=AVERAGE(E6+E12)", "D": "=AVERAGE(E6:E12)"}, "ans": "D", "exp": "Hàm tính trung bình cộng trong Excel là =AVERAGE(vùng_dữ_liệu), tức =AVERAGE(E6:E12)."}, {"id": 71, "q": "Trong Microsoft Excel 2019, với thiết lập sử dụng dấu phẩy (,) để phân cách các đối số của hàm, công thức nào sau đây trả về kết quả bằng 0?", "options": {"A": "=IF(AND(1>2,3>4),1,2)", "B": "=IF(AND(1>2,3>4),1,3)", "C": "=IF(OR(1>2,2>1),1,0)", "D": "=IF(OR(1>2,2<1),1,0)"}, "ans": "D", "exp": "Ở đáp án D: OR(1>2, 2<1) có cả 2 vế đều Sai → OR trả về FALSE → hàm IF lấy đối số thứ 3 là 0."}, {"id": 72, "q": "Trong Excel 2019, ô A1 chứa số 9.325 (dấu chấm là dấu thập phân). Công thức =ROUND(A1,2) trả về bao nhiêu?", "options": {"A": "9.33", "B": "9.00", "C": "9.30", "D": "9.31"}, "ans": "A", "exp": "ROUND(9.325, 2) làm tròn đến 2 chữ số thập phân: chữ số thứ 3 là 5 nên làm tròn lên thành 9.33."}, {"id": 73, "q": "Trong PowerPoint 2019, chức năng chính của Slide Master là gì?", "options": {"A": "Quản lý thiết kế chung như phông chữ, màu sắc, nền và các bố cục liên quan cho các slide.", "B": "Thiết lập các thông số cho các trang in", "C": "Sắp xếp vị trí của các header, footer", "D": "Tạo hiệu ứng chuyển đổi giữa các trang"}, "ans": "A"}, {"id": 74, "q": "Trong Microsoft PowerPoint 2019, Ribbon Animations dùng để", "options": {"A": "Tạo hiệu ứng động cho đối tượng trong Slide", "B": "Tạo hiệu ứng chuyển trang cho các Slide trong bài trình diễn", "C": "Đưa hình ảnh hoặc âm thanh vào bài trình diễn", "D": "Định dạng cách bố trí các khối văn bản, hình ảnh, đồ thị … cho một Slide"}, "ans": "A"}, {"id": 75, "q": "Trong Microsoft PowerPoint 2019, chức năng nào cho phép thay đổi bố cục của trang thuyết trình (slide) đã chọn:", "options": {"A": "Vào Home → Trong nhóm Slides → Layout.", "B": "Vào Home → Trong nhóm Slides → New Slide", "C": "Vào Home → Trong nhóm Slides → Reset", "D": "Vào Home → Trong nhóm Slides → Reset Layout"}, "ans": "A"}, {"id": 76, "q": "Trong Microsoft PowerPoint 2019, để chèn số thứ tự trang chiếu (Slide Number), ngày giờ (Date and Time) và nội dung chân trang (Footer) vào các trang chiếu, người dùng thực hiện thao tác nào sau đây?", "options": {"A": "Chọn thẻ Insert → Nhóm Text → Header & Footer → Chọn thẻ Slide.", "B": "Chọn thẻ Home → Nhóm Text → Header & Footer → Chọn thẻ Slide.", "C": "Chọn thẻ View → Nhóm Text → Header & Footer → Chọn thẻ Slide.", "D": "Chọn thẻ Design → Nhóm Text → Header & Footer → Chọn thẻ Slide."}, "ans": "A"}, {"id": 77, "q": "Trong PowerPoint 2019, lệnh Insert → nhóm Illustrations → Chart → Pie dùng để làm gì?", "options": {"A": "Chèn hình tròn", "B": "Chèn biểu đồ hình tròn", "C": "Chèn hình Vuông", "D": "Chèn biểu đồ hình cột"}, "ans": "B"}, {"id": 78, "q": "WWW là viết tắt của cụm từ nào sau đây?", "options": {"A": "Windows Wide Web", "B": "World Wide Web", "C": "World Wired Web", "D": "World Win Web"}, "ans": "B"}, {"id": 79, "q": "Khi tìm kiếm trên Google, ký hiệu nào dùng để bao quanh một cụm từ nhằm tìm cụm từ chính xác?", "options": {"A": "Cặp dấu ngoặc kép \"...\".", "B": "Dấu &", "C": "Dấu +", "D": "Dấu -"}, "ans": "A"}, {"id": 80, "q": "Khi dùng trình duyệt web trên Windows, phát biểu nào dưới đây sai?", "options": {"A": "Mở nhiều cửa sổ duyệt web cho nhiều địa chỉ web khác nhau", "B": "Vừa mở cửa sổ duyệt web, vừa chơi game trong lúc chờ trang web xuất hiện đầy đủ nội dung", "C": "Nhấn F5 để tải lại trang web hiện tại.", "D": "Nhấn nút Back để đóng cửa sổ trình duyệt"}, "ans": "D", "exp": "Nút Back dùng để quay lại trang web trước đó trong lịch sử tab, không phải để đóng cửa sổ trình duyệt."}];
 
-const STORAGE_KEY = 'tin_hoc_quiz_state_v2';
+const RIGHT_QUIPS = [
+  "Chuẩn không cần chỉnh! 🎯",
+  "Đỉnh nóc, kịch trần luôn! 🔥",
+  "Câu này dễ như ăn kẹo, làm tốt lắm! ✨",
+  "Bách phát bách trúng, A+ gọi tên! 🚀",
+  "Tư duy sắc bén đấy, tiếp tục phát huy! ⚡",
+  "Chính xác tuyệt đối! Không trượt phát nào 😎"
+];
+
+const WRONG_QUIPS = [
+  "Suýt trúng rồi! Nhìn kỹ đáp án xanh để né bẫy nhé 👀",
+  "Úi, dính bẫy đề rồi! Ghi nhớ câu này kẻo đi thi gặp lại 💡",
+  "Toang nhẹ một nhịp, sai bây giờ còn hơn sai lúc thi! 💪",
+  "Chưa chuẩn lắm, đọc kỹ lại từ khóa câu hỏi nha 🔍",
+  "Trật nhịp xíu thôi, làm lại phát là nhớ tới già! 🧠"
+];
+
+function detectTopic(qObj) {
+  const t = (qObj.q + ' ' + Object.values(qObj.options).join(' ')).toLowerCase();
+  if (t.includes('excel') || t.includes('=if(') || t.includes('=len(') || t.includes('=mid(') || t.includes('=day(') || t.includes('=hour(') || t.includes('=round(') || t.includes('=average') || t.includes('vlookup') || t.includes('count(') || t.includes('#n/a') || t.includes('#####') || t.includes('b$3') || t.includes('workbook')) return 'excel';
+  if (t.includes('powerpoint') || t.includes('slide') || t.includes('transitions') || t.includes('animations')) return 'ppt';
+  if (t.includes('word') || t.includes('soạn thảo') || t.includes('paragraph') || t.includes('format painter') || t.includes('borders and shading') || t.includes('unicode') || t.includes('equation')) return 'word';
+  if (t.includes('mạng') || t.includes('wan') || t.includes('internet') || t.includes('tên miền') || t.includes('.edu.vn') || t.includes('www') || t.includes('virus') || t.includes('mật khẩu') || t.includes('bản quyền') || t.includes('copyright') || t.includes('sms') || t.includes('kbit/s') || t.includes('google') || t.includes('trình duyệt') || t.includes('giấy phép')) return 'net';
+  return 'os';
+}
+
+const TOPIC_LABELS = {
+  os: '💻 Máy tính & Windows',
+  word: '📘 MS Word',
+  excel: '📗 MS Excel',
+  ppt: '📙 PowerPoint',
+  net: '🌐 Mạng & Bảo mật'
+};
+
+RAW_QUESTIONS.forEach(q => { q.topic = detectTopic(q); });
+
+const STORAGE_KEY = 'tin_hoc_quiz_state_v3';
 
 let state = {
-  mode: 'practice',
+  mode: 'practice',      // 'practice' | 'exam'
+  view: 'single',        // 'single' | 'list'
   shuffleQ: false,
   shuffleOpt: false,
+  autoNext: true,
   showAllAns: false,
   examSubmitted: false,
   limit: 80,
+  topic: 'all',
+  currentIndex: 0,
   order: [],
   userAnswers: {},
+  feedbackSeed: {},
   revealed: {},
   flagged: {},
+  wrongHistory: {},
+  streak: 0,
   seconds: 0,
   theme: 'light'
 };
 
 let timerInterval = null;
+let autoNextTimeout = null;
 
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -1537,7 +1871,10 @@ function shuffleArray(arr) {
 
 function buildQuestionSet(customSource = null) {
   let source = customSource ? [...customSource] : [...RAW_QUESTIONS];
-  if (state.shuffleQ || (!customSource && state.limit < RAW_QUESTIONS.length)) {
+  if (!customSource && state.topic !== 'all') {
+    source = source.filter(q => q.topic === state.topic);
+  }
+  if (state.shuffleQ || (!customSource && state.limit < source.length)) {
     source = shuffleArray(source);
   }
   if (!customSource && state.limit < source.length) {
@@ -1559,12 +1896,14 @@ function buildQuestionSet(customSource = null) {
     });
     return {
       id: item.id,
+      topic: item.topic,
       q: item.q,
       options: newOptions,
       ans: newAns,
       exp: item.exp || ''
     };
   });
+  state.currentIndex = 0;
 }
 
 function saveState() {
@@ -1588,7 +1927,7 @@ function loadState() {
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
-  document.getElementById('btnTheme').textContent = state.theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+  document.getElementById('btnTheme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
 }
 
 function startTimer() {
@@ -1607,6 +1946,29 @@ function updateTimerDisplay() {
   document.getElementById('timerText').textContent = `${mins}:${secs}`;
 }
 
+function getFilteredQuestions() {
+  const filter = document.getElementById('filterStatus').value;
+  const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  return state.order.map((qObj, idx) => ({ qObj, origIdx: idx })).filter(({ qObj, origIdx }) => {
+    const chosen = state.userAnswers[qObj.id];
+    const isCorrect = chosen && chosen === qObj.ans;
+    const isWrong = chosen && chosen !== qObj.ans;
+    const showGraded = (state.mode === 'practice' && chosen) || (state.mode === 'exam' && state.examSubmitted && chosen);
+
+    if (filter === 'unanswered' && chosen) return false;
+    if (filter === 'correct' && !(showGraded && isCorrect)) return false;
+    if (filter === 'wrong' && !(showGraded && isWrong)) return false;
+    if (filter === 'flagged' && !state.flagged[qObj.id]) return false;
+
+    if (keyword) {
+      const haystack = `câu ${qObj.id} câu ${origIdx + 1} ${qObj.q} ${Object.values(qObj.options).join(' ')}`.toLowerCase();
+      if (!haystack.includes(keyword)) return false;
+    }
+    return true;
+  });
+}
+
 function isQuestionRevealed(qObj) {
   if (state.showAllAns) return true;
   if (state.revealed[qObj.id]) return true;
@@ -1617,9 +1979,34 @@ function isQuestionRevealed(qObj) {
 
 function selectOption(qId, letter) {
   if (state.mode === 'exam' && state.examSubmitted) return;
+  if (autoNextTimeout) clearTimeout(autoNextTimeout);
+
+  const qObj = state.order.find(item => item.id === qId);
+  const alreadyAnswered = Boolean(state.userAnswers[qId]);
   state.userAnswers[qId] = letter;
+
+  if (!alreadyAnswered && qObj) {
+    if (letter === qObj.ans) {
+      state.streak = (state.streak || 0) + 1;
+      state.feedbackSeed[qId] = Math.floor(Math.random() * RIGHT_QUIPS.length);
+    } else {
+      state.streak = 0;
+      state.wrongHistory[qId] = true;
+      state.feedbackSeed[qId] = Math.floor(Math.random() * WRONG_QUIPS.length);
+    }
+  }
+
   saveState();
   renderAll();
+
+  if (state.view === 'single' && state.autoNext && !alreadyAnswered) {
+    const filtered = getFilteredQuestions();
+    if (state.currentIndex < filtered.length - 1) {
+      autoNextTimeout = setTimeout(() => {
+        goNext();
+      }, state.mode === 'practice' ? 950 : 320);
+    }
+  }
 }
 
 function toggleRevealOne(qId) {
@@ -1635,7 +2022,87 @@ function toggleFlag(qId) {
   renderAll();
 }
 
-function updateStats() {
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderQuestionCard(qObj, displayIdx, isFocusMode = false) {
+  const chosen = state.userAnswers[qObj.id];
+  const revealed = isQuestionRevealed(qObj);
+  const origLabel = (state.shuffleQ || state.limit < RAW_QUESTIONS.length || state.topic !== 'all')
+    ? `<span class="q-orig">#${qObj.id}</span>` : '';
+
+  let optionsHtml = '';
+  ['A', 'B', 'C', 'D'].forEach(letter => {
+    let cls = 'option-item';
+    if (revealed) {
+      if (letter === qObj.ans) cls += ' correct';
+      else if (chosen === letter) cls += ' wrong';
+    } else if (chosen === letter) {
+      cls += ' selected';
+    }
+    optionsHtml += `
+      <div class="${cls}" onclick="selectOption(${qObj.id}, '${letter}')">
+        <span class="option-letter">${letter}</span>
+        <div class="option-body">${escapeHtml(qObj.options[letter])}</div>
+      </div>
+    `;
+  });
+
+  let feedbackHtml = '';
+  if (revealed) {
+    const seed = state.feedbackSeed[qObj.id] || 0;
+    if (chosen) {
+      const isOk = chosen === qObj.ans;
+      const streakBadge = (isOk && state.streak >= 2) ? ` • Chuỗi ${state.streak} 🔥` : '';
+      const quip = isOk
+        ? `${RIGHT_QUIPS[seed % RIGHT_QUIPS.length]}${streakBadge}`
+        : `${WRONG_QUIPS[seed % WRONG_QUIPS.length]} (Đáp án đúng: ${qObj.ans})`;
+      feedbackHtml = `
+        <div class="feedback-box ${isOk ? 'ok' : 'bad'}">
+          <div class="feedback-quip">${isOk ? '✅' : '❌'} ${quip}</div>
+          ${qObj.exp ? `<div class="feedback-exp">💡 ${escapeHtml(qObj.exp)}</div>` : ''}
+        </div>
+      `;
+    } else {
+      feedbackHtml = `
+        <div class="feedback-box info">
+          <div class="feedback-quip">👁️ Đáp án đúng: <strong>${qObj.ans}. ${escapeHtml(qObj.options[qObj.ans])}</strong></div>
+          ${qObj.exp ? `<div class="feedback-exp">💡 ${escapeHtml(qObj.exp)}</div>` : ''}
+        </div>
+      `;
+    }
+  }
+
+  return `
+    <article class="q-card ${isFocusMode ? 'slide-anim' : ''}" id="card-${qObj.id}">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-num">Câu ${displayIdx + 1}</span>
+          <span class="q-topic">${TOPIC_LABELS[qObj.topic]}</span>
+          ${origLabel}
+        </div>
+        <div class="q-actions">
+          <button class="mini-btn ${state.flagged[qObj.id] ? 'flagged' : ''}" onclick="toggleFlag(${qObj.id})">
+            ${state.flagged[qObj.id] ? '⭐ Đã ghim' : '☆ Ghim'}
+          </button>
+          <button class="mini-btn" onclick="toggleRevealOne(${qObj.id})">
+            ${revealed ? '🙈 Ẩn' : '👁️ ĐA'}
+          </button>
+        </div>
+      </div>
+      <div class="q-text">${escapeHtml(qObj.q)}</div>
+      <div class="options-list">${optionsHtml}</div>
+      ${feedbackHtml}
+    </article>
+  `;
+}
+
+function updateStatsAndHeader(filteredList) {
   const total = state.order.length;
   let done = 0, correct = 0, wrong = 0;
 
@@ -1651,147 +2118,148 @@ function updateStats() {
     }
   });
 
-  document.getElementById('badgeCount').textContent = `${total} câu`;
   document.getElementById('statDone').textContent = `${done}/${total}`;
   document.getElementById('statCorrect').textContent = correct;
   document.getElementById('statWrong').textContent = wrong;
-  document.getElementById('sidebarProgress').textContent = total ? `${Math.round((done / total) * 100)}%` : '0%';
+  document.getElementById('statStreak').textContent = `${state.streak || 0} 🔥`;
+
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+  document.getElementById('subHeader').textContent = `${total} câu • Hoàn thành ${pct}%`;
 
   const banner = document.getElementById('resultBanner');
   if (state.mode === 'exam' && state.examSubmitted) {
     const score10 = total ? ((correct / total) * 10).toFixed(2) : '0.00';
+    let rank = 'Cần ôn thêm chút nữa 💪';
+    if (score10 >= 9) rank = 'Xuất sắc! Đỉnh nóc kịch trần 👑';
+    else if (score10 >= 8) rank = 'Giỏi! Sẵn sàng đi thi A+ 🚀';
+    else if (score10 >= 6.5) rank = 'Khá ổn áp! Ôn lại câu sai là mượt ✨';
     document.getElementById('scoreText').textContent = `${score10} / 10 điểm`;
+    document.getElementById('scoreRank').textContent = rank;
     document.getElementById('scoreDetail').textContent = `Đúng ${correct}/${total} câu • Sai ${wrong} câu • Bỏ trống ${total - done} câu • Thời gian: ${document.getElementById('timerText').textContent}`;
     banner.classList.add('show');
   } else {
     banner.classList.remove('show');
+  }
+
+  const fLen = filteredList.length;
+  const safeIdx = fLen ? Math.min(state.currentIndex, fLen - 1) : 0;
+  document.getElementById('mapBtnLabel').textContent = fLen ? `${safeIdx + 1} / ${fLen}` : `0 / 0`;
+
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  if (state.view === 'single') {
+    btnPrev.style.display = 'inline-flex';
+    btnNext.style.display = 'inline-flex';
+    btnPrev.disabled = safeIdx <= 0;
+    btnNext.disabled = safeIdx >= fLen - 1;
+    btnNext.textContent = (safeIdx >= fLen - 1) ? 'Hết đề 🎉' : 'Tiếp theo →';
+  } else {
+    btnPrev.style.display = 'none';
+    btnNext.style.display = 'none';
   }
 }
 
 function renderAll() {
   document.getElementById('modePractice').classList.toggle('active', state.mode === 'practice');
   document.getElementById('modeExam').classList.toggle('active', state.mode === 'exam');
+  document.getElementById('viewSingle').classList.toggle('active', state.view === 'single');
+  document.getElementById('viewList').classList.toggle('active', state.view === 'list');
+
   document.getElementById('btnShuffleQ').classList.toggle('active', state.shuffleQ);
   document.getElementById('btnShuffleOpt').classList.toggle('active', state.shuffleOpt);
+  document.getElementById('btnAutoNext').classList.toggle('active', state.autoNext);
+  document.getElementById('btnAutoNext').textContent = state.autoNext ? '⏭ Tự chuyển: Bật' : '⏭ Tự chuyển: Tắt';
   document.getElementById('btnShowAllAns').classList.toggle('active', state.showAllAns);
-  document.getElementById('btnShowAllAns').textContent = state.showAllAns ? '🙈 Ẩn đáp án' : '👁️ Hiện tất cả đáp án';
+  document.getElementById('btnShowAllAns').textContent = state.showAllAns ? '🙈 Ẩn đáp án' : '👁️ Hiện đáp án';
   document.getElementById('btnSubmitExam').style.display = (state.mode === 'exam' && !state.examSubmitted) ? 'inline-flex' : 'none';
+
+  document.getElementById('topicFilter').value = state.topic;
   document.getElementById('questionLimit').value = String(state.limit);
 
-  const filter = document.getElementById('filterStatus').value;
-  const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+  const filtered = getFilteredQuestions();
+  if (state.currentIndex >= filtered.length) {
+    state.currentIndex = Math.max(0, filtered.length - 1);
+  }
 
-  const quizList = document.getElementById('quizList');
+  const container = document.getElementById('quizContainer');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại 🔍</div>`;
+  } else if (state.view === 'single') {
+    const currentItem = filtered[state.currentIndex];
+    container.innerHTML = renderQuestionCard(currentItem.qObj, currentItem.origIdx, true);
+  } else {
+    container.innerHTML = filtered.map(item => renderQuestionCard(item.qObj, item.origIdx, false)).join('');
+  }
+
+  // Render Navigation Map Grid
   const navGrid = document.getElementById('navGrid');
-  quizList.innerHTML = '';
   navGrid.innerHTML = '';
-
-  let visibleCount = 0;
+  const activeCurrentId = filtered[state.currentIndex] ? filtered[state.currentIndex].qObj.id : null;
 
   state.order.forEach((qObj, idx) => {
     const chosen = state.userAnswers[qObj.id];
-    const revealed = isQuestionRevealed(qObj);
     const isCorrect = chosen && chosen === qObj.ans;
-    const isWrong = chosen && chosen !== qObj.ans;
     const showGraded = (state.mode === 'practice' && chosen) || (state.mode === 'exam' && state.examSubmitted && chosen);
 
-    const nBtn = document.createElement('button');
-    nBtn.className = 'nav-btn';
-    nBtn.textContent = idx + 1;
-    nBtn.title = `Câu ${idx + 1} (Gốc: Câu ${qObj.id})`;
-    if (showGraded) {
-      nBtn.classList.add(isCorrect ? 'correct' : 'wrong');
-    } else if (chosen) {
-      nBtn.classList.add('done');
-    }
-    if (state.flagged[qObj.id]) nBtn.classList.add('flagged');
-    nBtn.onclick = () => {
-      const el = document.getElementById(`card-${qObj.id}`);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    navGrid.appendChild(nBtn);
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.textContent = idx + 1;
+    if (qObj.id === activeCurrentId) btn.classList.add('current');
+    if (showGraded) btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    else if (chosen) btn.classList.add('done');
+    if (state.flagged[qObj.id]) btn.classList.add('flagged');
 
-    if (filter === 'unanswered' && chosen) return;
-    if (filter === 'correct' && !(showGraded && isCorrect)) return;
-    if (filter === 'wrong' && !(showGraded && isWrong)) return;
-    if (filter === 'flagged' && !state.flagged[qObj.id]) return;
-
-    if (keyword) {
-      const haystack = `câu ${qObj.id} câu ${idx + 1} ${qObj.q} ${Object.values(qObj.options).join(' ')}`.toLowerCase();
-      if (!haystack.includes(keyword)) return;
-    }
-
-    visibleCount++;
-
-    const card = document.createElement('div');
-    card.className = 'q-card';
-    card.id = `card-${qObj.id}`;
-
-    const origLabel = (state.shuffleQ || state.limit < RAW_QUESTIONS.length) ? `<span class="q-orig">(Câu gốc #${qObj.id})</span>` : '';
-
-    let optionsHtml = '';
-    ['A', 'B', 'C', 'D'].forEach(letter => {
-      let cls = 'option-item';
-      if (revealed) {
-        if (letter === qObj.ans) cls += ' correct';
-        else if (chosen === letter) cls += ' wrong';
-      } else if (chosen === letter) {
-        cls += ' selected';
+    btn.onclick = () => {
+      document.getElementById('mapModal').classList.remove('open');
+      const fIdx = filtered.findIndex(f => f.qObj.id === qObj.id);
+      if (state.view === 'single') {
+        if (fIdx !== -1) {
+          state.currentIndex = fIdx;
+          saveState();
+          renderAll();
+        } else {
+          document.getElementById('filterStatus').value = 'all';
+          document.getElementById('searchInput').value = '';
+          state.currentIndex = idx;
+          saveState();
+          renderAll();
+        }
+      } else {
+        const el = document.getElementById(`card-${qObj.id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      optionsHtml += `
-        <div class="${cls}" onclick="selectOption(${qObj.id}, '${letter}')">
-          <span class="option-letter">${letter}</span>
-          <span>${escapeHtml(qObj.options[letter])}</span>
-        </div>
-      `;
-    });
-
-    const expHtml = (revealed && qObj.exp)
-      ? `<div class="explanation-box">💡 <strong>Ghi chú:</strong> ${escapeHtml(qObj.exp)}</div>`
-      : '';
-
-    card.innerHTML = `
-      <div class="q-header">
-        <div class="q-meta">
-          <span class="q-num">Câu ${idx + 1}</span>
-          ${origLabel}
-        </div>
-        <div class="q-actions">
-          <button class="icon-btn ${state.flagged[qObj.id] ? 'flagged' : ''}" onclick="toggleFlag(${qObj.id})">
-            ${state.flagged[qObj.id] ? '★ Đã ghim' : '☆ Ghim'}
-          </button>
-          <button class="icon-btn" onclick="toggleRevealOne(${qObj.id})">
-            ${revealed ? '🙈 Ẩn ĐA' : '👁️ Đáp án'}
-          </button>
-        </div>
-      </div>
-      <div class="q-text">${escapeHtml(qObj.q)}</div>
-      <div class="options-list">${optionsHtml}</div>
-      ${expHtml}
-    `;
-
-    quizList.appendChild(card);
+    };
+    navGrid.appendChild(btn);
   });
 
-  if (visibleCount === 0) {
-    quizList.innerHTML = `<div class="empty-state">Không tìm thấy câu hỏi nào phù hợp với bộ lọc hiện tại.</div>`;
-  }
-
-  updateStats();
+  updateStatsAndHeader(filtered);
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+function goPrev() {
+  if (state.currentIndex > 0) {
+    state.currentIndex--;
+    saveState();
+    renderAll();
+  }
+}
+
+function goNext() {
+  const filtered = getFilteredQuestions();
+  if (state.currentIndex < filtered.length - 1) {
+    state.currentIndex++;
+    saveState();
+    renderAll();
+  }
 }
 
 function resetQuiz(customSource = null) {
+  if (autoNextTimeout) clearTimeout(autoNextTimeout);
   state.userAnswers = {};
+  state.feedbackSeed = {};
   state.revealed = {};
   state.examSubmitted = false;
+  state.streak = 0;
   state.seconds = 0;
   buildQuestionSet(customSource);
   saveState();
@@ -1807,7 +2275,7 @@ function retryWrong() {
       .map(q => q.id)
   );
   if (wrongIds.size === 0) {
-    alert('Hiện chưa có câu nào làm sai!');
+    alert('Tuyệt vời! Bạn chưa làm sai câu nào trong lượt này 🎉');
     return;
   }
   const wrongQuestions = RAW_QUESTIONS.filter(q => wrongIds.has(q.id));
@@ -1815,6 +2283,7 @@ function retryWrong() {
   resetQuiz(wrongQuestions);
 }
 
+// Event Listeners
 document.getElementById('modePractice').onclick = () => {
   state.mode = 'practice';
   state.examSubmitted = false;
@@ -1831,6 +2300,18 @@ document.getElementById('modeExam').onclick = () => {
   renderAll();
 };
 
+document.getElementById('viewSingle').onclick = () => {
+  state.view = 'single';
+  saveState();
+  renderAll();
+};
+
+document.getElementById('viewList').onclick = () => {
+  state.view = 'list';
+  saveState();
+  renderAll();
+};
+
 document.getElementById('btnShuffleQ').onclick = () => {
   state.shuffleQ = !state.shuffleQ;
   resetQuiz();
@@ -1841,10 +2322,21 @@ document.getElementById('btnShuffleOpt').onclick = () => {
   resetQuiz();
 };
 
+document.getElementById('btnAutoNext').onclick = () => {
+  state.autoNext = !state.autoNext;
+  saveState();
+  renderAll();
+};
+
 document.getElementById('btnShowAllAns').onclick = () => {
   state.showAllAns = !state.showAllAns;
   saveState();
   renderAll();
+};
+
+document.getElementById('topicFilter').onchange = (e) => {
+  state.topic = e.target.value;
+  resetQuiz();
 };
 
 document.getElementById('questionLimit').onchange = (e) => {
@@ -1852,16 +2344,23 @@ document.getElementById('questionLimit').onchange = (e) => {
   resetQuiz();
 };
 
-document.getElementById('filterStatus').onchange = () => renderAll();
-document.getElementById('searchInput').oninput = () => renderAll();
+document.getElementById('filterStatus').onchange = () => {
+  state.currentIndex = 0;
+  renderAll();
+};
+
+document.getElementById('searchInput').oninput = () => {
+  state.currentIndex = 0;
+  renderAll();
+};
+
 document.getElementById('btnRetryWrong').onclick = retryWrong;
 
 document.getElementById('btnSubmitExam').onclick = () => {
   const doneCount = Object.keys(state.userAnswers).length;
   const total = state.order.length;
   if (doneCount < total) {
-    const ok = confirm(`Bạn mới làm ${doneCount}/${total} câu. Bạn có chắc muốn nộp bài không?`);
-    if (!ok) return;
+    if (!confirm(`Bạn mới làm ${doneCount}/${total} câu. Bạn có chắc muốn nộp bài không?`)) return;
   }
   state.examSubmitted = true;
   saveState();
@@ -1870,7 +2369,7 @@ document.getElementById('btnSubmitExam').onclick = () => {
 };
 
 document.getElementById('btnReset').onclick = () => {
-  if (confirm('Xóa toàn bộ đáp án đã chọn và làm lại từ đầu?')) {
+  if (confirm('Xóa toàn bộ tiến độ lượt này và làm lại từ đầu?')) {
     document.getElementById('filterStatus').value = 'all';
     document.getElementById('searchInput').value = '';
     resetQuiz();
@@ -1882,6 +2381,36 @@ document.getElementById('btnTheme').onclick = () => {
   applyTheme();
   saveState();
 };
+
+document.getElementById('btnPrev').onclick = goPrev;
+document.getElementById('btnNext').onclick = goNext;
+
+document.getElementById('btnOpenMap').onclick = () => {
+  document.getElementById('mapModal').classList.add('open');
+};
+document.getElementById('btnCloseMap').onclick = () => {
+  document.getElementById('mapModal').classList.remove('open');
+};
+document.getElementById('mapModal').onclick = (e) => {
+  if (e.target.id === 'mapModal') {
+    document.getElementById('mapModal').classList.remove('open');
+  }
+};
+
+// Keyboard shortcuts for desktop/iPad
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement.tagName === 'INPUT') return;
+  if (state.view === 'single') {
+    const filtered = getFilteredQuestions();
+    const cur = filtered[state.currentIndex];
+    if (!cur) return;
+    const keyMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'a': 'A', 'b': 'B', 'c': 'C', 'd': 'D' };
+    const k = e.key.toLowerCase();
+    if (keyMap[k]) selectOption(cur.qObj.id, keyMap[k]);
+    else if (e.key === 'ArrowRight') goNext();
+    else if (e.key === 'ArrowLeft') goPrev();
+  }
+});
 
 loadState();
 applyTheme();
